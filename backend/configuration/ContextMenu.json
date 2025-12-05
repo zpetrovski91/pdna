@@ -1,0 +1,108 @@
+{
+	"perun.pdna.context_menu.navigation": {
+		"pdna.context_menu.items": [
+			{
+				"labelCode": "perun.pdna.mi.applications",
+				"id": "APPLICATION",
+				"menuItemLevel": 1,
+				"order": 1,
+				"permissionCode": "yes",
+				"enabled": true,
+				"readOnly": true,
+				"contextMenuLabelCode": null,
+				"objectConfiguration": {
+					"enabled": true,
+					"readOnly": true,
+					"type": "grid",
+					"configuration": {
+						"type": "GET",
+						"onSubmit": "/table/tableFieldList/{sessionId}}/APPLICATION"
+					},
+					"data": {
+						"type": "GET",
+						"onSubmit": "/table/tableDataByParentId/{sessionId}/APPLICATION/{objectId}"
+					},
+					"form": {
+						"enabled": true,
+						"readOnly": true,
+						"type": "form",
+						"configuration": {
+							"type": "GET",
+							"onSubmit": "/table/formStyleTableJsonSchema/{sessionId}/APPLICATION"
+						},
+						"uischema": {
+							"type": "GET",
+							"onSubmit": "/table/formStyleTableUiSchema/{sessionId}/APPLICATION"
+						},
+						"data": {
+							"type": "GET",
+							"onSubmit": "/table/formStyleTableData//{sessionId}/APPLICATION.{objectId}/APPLICATION"
+						}
+					}
+				}
+			},
+			{
+				"labelCode": "perun.pdna.mi.samples",
+				"id": "SAMPLE",
+				"menuItemLevel": 1,
+				"order": 2,
+				"permissionCode": null,
+				"enabled": true,
+				"readOnly": true,
+				"contextMenuLabelCode": null
+			},
+			{
+				"labelCode": "perun.pdna.mi.inspection_manager",
+				"id": "INSPECTION_MNG",
+				"menuItemLevel": 1,
+				"order": 3,
+				"permissionCode": null,
+				"enabled": true,
+				"readOnly": true,
+				"contextMenuLabelCode": null
+			},
+			{
+				"labelCode": "perun.pdna.mi.my_inspections",
+				"id": "MY_INSPECTIONS",
+				"menuItemLevel": 1,
+				"order": 4,
+				"permissionCode": null,
+				"enabled": true,
+				"readOnly": true,
+				"contextMenuLabelCode": null,
+				"sub-menu": [
+					{
+						"labelCode": "perun.pdna.mi.my_inspections_waiting",
+						"id": "MY_INSPECTIONS_WAITING",
+						"menuItemLevel": 2,
+						"order": 1,
+						"permissionCode": null,
+						"enabled": true,
+						"readOnly": true,
+						"contextMenuLabelCode": null
+					},
+					{
+						"labelCode": "perun.pdna.mi.my_inspections_inprocess",
+						"id": "MY_INSPECTIONS_INPROCESS",
+						"menuItemLevel": 2,
+						"order": 2,
+						"permissionCode": "yes",
+						"enabled": true,
+						"readOnly": true,
+						"contextMenuLabelCode": null
+					},
+					{
+						"labelCode": "perun.pdna.mi.my_inspections_FINISHED",
+						"id": "MY_INSPECTIONS_FINISHED",
+						"menuItemLevel": 2,
+						"order": 3,
+						"permissionCode": null,
+						"enabled": true,
+						"readOnly": true,
+						"contextMenuLabelCode": null
+					}
+				]
+			}
+		]
+	}
+}

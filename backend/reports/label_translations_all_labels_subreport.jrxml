@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="allProperties" pageWidth="842" pageHeight="595" orientation="Landscape" columnWidth="802" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" whenResourceMissingType="Empty" uuid="21abd7a8-92cb-49e5-a1d3-898b15fc7068">
+	<property name="ireport.zoom" value="1.0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<style name="AlternateRowColor">
+		<conditionalStyle>
+			<conditionExpression><![CDATA[$V{REPORT_COUNT} % 2 == 0]]></conditionExpression>
+			<style backcolor="#CCFFCC"/>
+		</conditionalStyle>
+	</style>
+	<queryString>
+		<![CDATA[select
+    label_code,
+    label_text as "en_US",
+    getLabel(label_code,
+    'ru_RU') as "ru_RU",
+    getLabel(label_code,
+    'ky_KY') as "ky_KY"
+from
+    vsvarog_labels
+where
+    now() < dt_delete
+    and label_code not like '%svarog%'
+    and label_code not like '%system%'
+    and label_code not like '%pkid%'
+    and label_code not like 'footer%'
+    and label_code not like 'farmregistry%'
+    --and label_code not like 'perun.admin%'
+    and label_code not like 'ranking%'
+    and label_code not like 'batch%'
+    and label_code not like 'message_module%'
+    and label_code not like 'message%'
+    and label_code not like 'msg_attachement%'
+    and label_code not like 'perun.admin_console%'
+    and label_code not like 'perun.adminConsole%'
+    and label_code not like 'svform_module%'
+    and label_code not like '%svform_module%'
+    and label_code not like 'qnr%'
+    and label_code not like '%iacs%'
+    and label_code not like 'homemenu.header.paragraph'
+    and locale_id = 'en_US'
+order by
+    label_code asc;]]>
+	</queryString>
+	<field name="label_code" class="java.lang.String"/>
+	<field name="en_US" class="java.lang.String"/>
+	<field name="ru_RU" class="java.lang.String"/>
+	<field name="ky_KY" class="java.lang.String"/>
+	<columnHeader>
+		<band height="20" splitType="Stretch">
+			<staticText>
+				<reportElement stretchType="RelativeToTallestObject" mode="Opaque" x="0" y="0" width="200" height="20" backcolor="#00CC66" uuid="887ba75a-be6c-436b-8204-76ca4bc19443"/>
+				<box>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement verticalAlignment="Bottom">
+					<font fontName="DejaVu Sans" size="11" isBold="true"/>
+					<paragraph leftIndent="3" rightIndent="3"/>
+				</textElement>
+				<text><![CDATA[label_code]]></text>
+			</staticText>
+			<staticText>
+				<reportElement stretchType="RelativeToTallestObject" mode="Opaque" x="200" y="0" width="200" height="20" backcolor="#00CC66" uuid="0023f616-aae4-4f29-ab69-d343439e5791"/>
+				<box>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement verticalAlignment="Bottom">
+					<font fontName="DejaVu Sans" size="11" isBold="true"/>
+					<paragraph leftIndent="3" rightIndent="3"/>
+				</textElement>
+				<text><![CDATA[en_US]]></text>
+			</staticText>
+			<staticText>
+				<reportElement stretchType="RelativeToTallestObject" mode="Opaque" x="400" y="0" width="200" height="20" backcolor="#00CC66" uuid="7e2f2cf3-7820-47b7-bb80-051258e89b08"/>
+				<box>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement verticalAlignment="Bottom">
+					<font fontName="DejaVu Sans" size="11" isBold="true"/>
+					<paragraph leftIndent="3" rightIndent="3"/>
+				</textElement>
+				<text><![CDATA[ru_RU]]></text>
+			</staticText>
+			<staticText>
+				<reportElement stretchType="RelativeToTallestObject" mode="Opaque" x="600" y="0" width="200" height="20" backcolor="#00CC66" uuid="686305ae-c420-406d-9949-322b34f3bd3e"/>
+				<box>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement verticalAlignment="Bottom">
+					<font fontName="DejaVu Sans" size="11" isBold="true"/>
+					<paragraph leftIndent="3" rightIndent="3"/>
+				</textElement>
+				<text><![CDATA[ky_KY]]></text>
+			</staticText>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="20" splitType="Stretch">
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement style="AlternateRowColor" stretchType="RelativeToTallestObject" mode="Opaque" x="0" y="0" width="200" height="20" uuid="397b1e60-5492-4c7f-95a2-35406be700d5"/>
+				<box>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement verticalAlignment="Bottom">
+					<font fontName="DejaVu Sans"/>
+					<paragraph leftIndent="3" rightIndent="3"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{label_code}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement style="AlternateRowColor" stretchType="RelativeToTallestObject" mode="Opaque" x="200" y="0" width="200" height="20" uuid="b37c1ac5-3e54-4c32-b47d-a3380c1b87c9"/>
+				<box>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement verticalAlignment="Bottom">
+					<font fontName="DejaVu Sans"/>
+					<paragraph leftIndent="3" rightIndent="3"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{en_US}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement style="AlternateRowColor" stretchType="RelativeToTallestObject" mode="Opaque" x="400" y="0" width="200" height="20" uuid="0e4a869d-0fa0-48a1-9485-a70bd5c46ce4"/>
+				<box>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement verticalAlignment="Bottom">
+					<font fontName="DejaVu Sans"/>
+					<paragraph leftIndent="3" rightIndent="3"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{ru_RU}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement style="AlternateRowColor" stretchType="RelativeToTallestObject" mode="Opaque" x="600" y="0" width="200" height="20" uuid="2361743f-61cf-49c9-a03a-1b603b8e0dca"/>
+				<box>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement verticalAlignment="Bottom">
+					<font fontName="DejaVu Sans"/>
+					<paragraph leftIndent="3" rightIndent="3"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{ky_KY}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+</jasperReport>

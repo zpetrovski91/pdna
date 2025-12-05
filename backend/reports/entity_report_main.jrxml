@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="entity_report_main" pageWidth="1455" pageHeight="1000" orientation="Landscape" whenNoDataType="AllSectionsNoDetail" columnWidth="1415" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" whenResourceMissingType="Empty" uuid="9a957826-8f29-41fc-a09b-d058275e025f">
+	<property name="ireport.zoom" value="0.9090909090909102"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<property name="net.sf.jasperreports.export.xls.one.page.per.sheet" value="true"/>
+	<property name="net.sf.jasperreports.page.break.no.pagination" value="apply"/>
+	<parameter name="path" class="java.lang.String"/>
+	<parameter name="locale_code" class="java.lang.String"/>
+	<parameter name="entitytype" class="java.lang.String"/>
+	<queryString>
+		<![CDATA[select 1;]]>
+	</queryString>
+	<field name="?column?" class="java.lang.Integer"/>
+	<detail>
+		<band height="51" splitType="Stretch">
+			<printWhenExpression><![CDATA[$P{entitytype}.equals("2") || $P{entitytype}.equals("3")]]></printWhenExpression>
+			<elementGroup>
+				<subreport>
+					<reportElement stretchType="RelativeToTallestObject" x="0" y="1" width="200" height="50" uuid="51ec36b5-a758-43f6-9c8b-b8b6e18a63dd"/>
+					<subreportParameter name="locale_code">
+						<subreportParameterExpression><![CDATA[$P{locale_code}]]></subreportParameterExpression>
+					</subreportParameter>
+					<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+					<subreportExpression><![CDATA[$P{path} + "entity_report_legal.jasper"]]></subreportExpression>
+				</subreport>
+			</elementGroup>
+		</band>
+		<band height="62">
+			<printWhenExpression><![CDATA[$P{entitytype}.equals("1") || $P{entitytype}.equals("3")]]></printWhenExpression>
+			<break>
+				<reportElement x="0" y="3" width="107" height="1" isPrintWhenDetailOverflows="true" uuid="fd78fa8a-338f-402e-b0d2-6b6290b403f7"/>
+			</break>
+			<elementGroup>
+				<subreport>
+					<reportElement stretchType="RelativeToTallestObject" x="0" y="7" width="200" height="50" uuid="e281c16f-e58b-46d2-9c37-e430382b9965"/>
+					<subreportParameter name="locale_code">
+						<subreportParameterExpression><![CDATA[$P{locale_code}]]></subreportParameterExpression>
+					</subreportParameter>
+					<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+					<subreportExpression><![CDATA[$P{path} + "entity_report_physical.jasper"]]></subreportExpression>
+				</subreport>
+			</elementGroup>
+		</band>
+	</detail>
+</jasperReport>

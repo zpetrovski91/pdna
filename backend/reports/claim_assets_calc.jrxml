@@ -1,0 +1,240 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="claim_assets_calc" pageWidth="842" pageHeight="594" orientation="Landscape" whenNoDataType="AllSectionsNoDetail" columnWidth="802" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="bee0262a-f2e6-4a2d-8651-9a45ae417c13">
+	<property name="ireport.zoom" value="1.5"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<parameter name="path" class="java.lang.String"/>
+	<parameter name="OBJECT_ID" class="java.lang.Long"/>
+	<queryString>
+		<![CDATA[select
+	case
+		when entity.entity_type is not null then (
+									case
+			when entity_type = '1' then 'Physical Entity'
+			else 'Legal Entity'
+		end )
+		else ''
+	end e_type,
+	case
+		when entity.entity_name is not null and entity.surname is not null then entity.entity_name || ' ' || entity.surname
+		when entity.entity_name is not null and entity.surname is null then entity.entity_name
+		when entity.entity_name is null and entity.surname is not null then entity.surname
+		else ''
+	end e_full_name,
+	entity.location,
+	entity.address,
+	entity.mobile,
+	entity.phone,
+	entity.identity_code,
+	entity.bpg,
+	claim.disaster_claim_id,
+	claim.object_id,
+	coalesce(coalesce(pdna.getLabel(pdna.getcodelabel(vl.level_3,
+	'MUNICIPALITY'),
+	'en_US'),
+	pdna.getLabel(pdna.getcodelabel(vl.level_2,
+	'REGION'),
+	'en_US')),
+	'') municipality
+from
+	pdna.vdisaster_claim claim
+left join pdna.vsvarog_link link on (link.link_obj_id_2 = claim.object_id and now() < link.dt_delete)
+left join pdna.ventity entity on (entity.object_id = link.link_obj_id_1 and now() < entity.dt_delete)
+left join pdna.vlocation vl on (vl.object_id = link.link_obj_id_1 and now() < vl.dt_delete )
+where
+	now() < claim.dt_delete
+	and claim.object_id = $P{OBJECT_ID}]]>
+	</queryString>
+	<field name="e_type" class="java.lang.String"/>
+	<field name="e_full_name" class="java.lang.String"/>
+	<field name="location" class="java.lang.String"/>
+	<field name="address" class="java.lang.String"/>
+	<field name="mobile" class="java.lang.String"/>
+	<field name="phone" class="java.lang.String"/>
+	<field name="identity_code" class="java.lang.String"/>
+	<field name="bpg" class="java.lang.String"/>
+	<field name="disaster_claim_id" class="java.lang.String"/>
+	<field name="object_id" class="java.math.BigDecimal"/>
+	<field name="municipality" class="java.lang.String"/>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="45">
+			<staticText>
+				<reportElement x="0" y="0" width="107" height="16" uuid="296008be-1004-4a6e-a9e7-4ee98ac4a84d"/>
+				<textElement>
+					<font isUnderline="false"/>
+				</textElement>
+				<text><![CDATA[Country: Kyrgyzstan                ]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="16" width="156" height="28" uuid="5d38a724-fe93-4095-a05d-96445b1c0178"/>
+				<textElement verticalAlignment="Middle">
+					<font size="15" isBold="true"/>
+				</textElement>
+				<text><![CDATA[DAMAGE REPORT]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="156" y="16" width="352" height="28" uuid="9a2b8b58-5318-473e-9edf-cee889633eaa"/>
+				<textElement verticalAlignment="Middle">
+					<font size="15" isUnderline="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["CASE #"+$F{disaster_claim_id}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="268" y="0" width="300" height="16" uuid="12f25a7c-dc0e-439b-ae03-345489b5e39d"/>
+				<textFieldExpression><![CDATA[$F{municipality}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="208" y="0" width="60" height="16" uuid="73547dab-2dcc-4e34-9762-e0ab31013e3a">
+					<printWhenExpression><![CDATA[!$F{municipality}.equals("")]]></printWhenExpression>
+				</reportElement>
+				<textElement>
+					<font isUnderline="false"/>
+				</textElement>
+				<text><![CDATA[Terr unit: ]]></text>
+			</staticText>
+		</band>
+	</title>
+	<pageHeader>
+		<band height="91">
+			<printWhenExpression><![CDATA[!$F{e_type}.equals("")]]></printWhenExpression>
+			<staticText>
+				<reportElement x="332" y="70" width="79" height="20" uuid="72c60924-756c-475f-b707-a969beb64a03"/>
+				<box topPadding="1" leftPadding="1" bottomPadding="1" rightPadding="1"/>
+				<text><![CDATA[Mobile phone:]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="82" y="70" width="72" height="20" uuid="0293fbba-3185-4a7b-a1c3-99dbafe805a8"/>
+				<box topPadding="1" leftPadding="1" bottomPadding="1" rightPadding="1"/>
+				<textFieldExpression><![CDATA[$F{phone}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="411" y="70" width="100" height="20" uuid="337b7cc4-4d40-46ef-9791-17395d1e8bf8"/>
+				<box topPadding="1" leftPadding="1" bottomPadding="1" rightPadding="1"/>
+				<textFieldExpression><![CDATA[$F{mobile}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="10" y="10" width="72" height="20" uuid="707bf387-845d-4008-8ad6-b74f6b034a0d"/>
+				<box topPadding="1" leftPadding="1" bottomPadding="1" rightPadding="1"/>
+				<text><![CDATA[Entity type:]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="411" y="50" width="100" height="20" uuid="3a6c0a2a-ca2f-492c-97a0-d06d8d0677a5"/>
+				<box topPadding="1" leftPadding="1" bottomPadding="1" rightPadding="1"/>
+				<textFieldExpression><![CDATA[$F{bpg}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="411" y="10" width="167" height="20" uuid="323e1b0a-286a-4ac1-b81b-9d36613c5737"/>
+				<box topPadding="1" leftPadding="1" bottomPadding="1" rightPadding="1"/>
+				<textFieldExpression><![CDATA[$F{identity_code}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="345" y="10" width="66" height="20" uuid="14ba83d1-56f3-474a-93d0-0e92b23f73c7"/>
+				<box topPadding="1" leftPadding="1" bottomPadding="1" rightPadding="1"/>
+				<text><![CDATA[ID number:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="23" y="70" width="59" height="20" uuid="9b706cab-29f2-4f49-a1b6-9c46db0d9697"/>
+				<box topPadding="1" leftPadding="1" bottomPadding="1" rightPadding="1"/>
+				<text><![CDATA[Phone:]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="82" y="50" width="271" height="20" uuid="1b5367be-689b-4482-b553-f714bc63176e"/>
+				<box topPadding="1" leftPadding="1" bottomPadding="1" rightPadding="1"/>
+				<textFieldExpression><![CDATA[$F{address}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="369" y="50" width="42" height="20" uuid="601c313b-789b-4cb7-ac2e-8c42dd9fa34e"/>
+				<box topPadding="1" leftPadding="1" bottomPadding="1" rightPadding="1"/>
+				<text><![CDATA[BPG:]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="411" y="30" width="391" height="20" uuid="2de5bf4a-3330-410e-831c-a0a1312f0c61"/>
+				<box topPadding="1" leftPadding="1" bottomPadding="1" rightPadding="1"/>
+				<textFieldExpression><![CDATA[$F{location}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="82" y="10" width="246" height="20" uuid="5eb60aa4-71c2-4a41-9ea2-3b6879b2aa26"/>
+				<box topPadding="1" leftPadding="1" bottomPadding="1" rightPadding="1"/>
+				<textFieldExpression><![CDATA[$F{e_type}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="16" y="50" width="66" height="20" uuid="fd1b3a50-e02c-4a87-b2ad-c81a497fd539"/>
+				<box topPadding="1" leftPadding="1" bottomPadding="1" rightPadding="1"/>
+				<text><![CDATA[Address:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="353" y="30" width="58" height="20" uuid="d006176f-34e2-40a3-8817-65cf52b9f423"/>
+				<box topPadding="1" leftPadding="1" bottomPadding="1" rightPadding="1"/>
+				<text><![CDATA[Location:]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="82" y="30" width="246" height="20" uuid="8870a484-8e08-41f3-9cb7-5870af3dc121"/>
+				<box topPadding="1" leftPadding="1" bottomPadding="1" rightPadding="1"/>
+				<textFieldExpression><![CDATA[$F{e_full_name}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="10" y="30" width="72" height="20" uuid="2379c27b-de2d-4208-92e7-7fff213b60c9"/>
+				<box topPadding="1" leftPadding="1" bottomPadding="1" rightPadding="1"/>
+				<text><![CDATA[Full name:]]></text>
+			</staticText>
+		</band>
+	</pageHeader>
+	<detail>
+		<band height="51" splitType="Stretch">
+			<subreport>
+				<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="0" y="0" width="802" height="50" uuid="4a2a0a90-911c-4a1c-b901-0da4f440650c"/>
+				<subreportParameter name="path">
+					<subreportParameterExpression><![CDATA[$P{path}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="OBJECT_ID">
+					<subreportParameterExpression><![CDATA[$P{OBJECT_ID}]]></subreportParameterExpression>
+				</subreportParameter>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression><![CDATA[$P{path} + "claim_assets_calc_subreport.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+	</detail>
+	<pageFooter>
+		<band height="25" splitType="Stretch">
+			<textField evaluationTime="Report">
+				<reportElement x="753" y="5" width="40" height="20" uuid="aaa79dfd-7a9f-4c51-857f-24510eccab0b"/>
+				<textFieldExpression><![CDATA[" " + $V{PAGE_NUMBER}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="673" y="5" width="80" height="20" uuid="22d252fd-6d07-4515-b3bf-d8d990c7f295"/>
+				<textElement textAlignment="Right"/>
+				<textFieldExpression><![CDATA["Page "+$V{PAGE_NUMBER}+" of"]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageFooter>
+	<summary>
+		<band height="197" splitType="Stretch">
+			<staticText>
+				<reportElement x="11" y="26" width="376" height="20" uuid="a7380bf0-fbca-488c-b52f-bfacf74ad450"/>
+				<text><![CDATA[Signature of the affected entity:  ____________________________________]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="11" y="46" width="376" height="20" uuid="6f7946a4-e455-4047-89c7-214f0918c33a"/>
+				<text><![CDATA[                   Date of submission: ____________________________________]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="551" y="26" width="179" height="20" uuid="4d57d3b1-bc2a-4b92-9ce0-931a3d3ece5f"/>
+				<text><![CDATA[For legal entities add stamp]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="11" y="83" width="557" height="95" uuid="c8e3077e-34d3-4ef0-8a8e-ab34ecf1d5fd"/>
+				<text><![CDATA[If the report is submited by other than the owner of the damaged assets add the folowing information:
+
+Name and Surname: ______________________________________________
+                       Place: ______________________________________________
+                   Address: ______________________________________________
+   Unique ID number: ______________________________________________
+        Landline phone: _______________, Mobile phone: __________________
+]]></text>
+			</staticText>
+		</band>
+	</summary>
+</jasperReport>

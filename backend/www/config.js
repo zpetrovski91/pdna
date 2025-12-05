@@ -1,0 +1,1 @@
+window.server = 'http://192.168.100.159:9089/services'

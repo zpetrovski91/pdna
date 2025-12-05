@@ -1,0 +1,7 @@
+CONFIGURATION OF VPN
+1.For gui forward port 
+ssh -L 8080:localhost:8080 suks@213.145.143.253
+password:@AS19792929As 
+2.For Database open new tab
+ssh -L 5555:localhost:5432 suks@213.145.143.253
+@AS19792929As

@@ -1,0 +1,61 @@
+{
+	"perun.otsc.module_menu.navigation": {
+		"otsc.module_menu.items": [
+			{
+				"labelCode": "pdna.disaster_type",
+				"id": "DISASTER_TYPE",
+				"tableName": "DISASTER_TYPE",
+				"menuItemLevel": 1,
+				"order": 2,
+				"permissionCode": "yes",
+				"readOnly": true,
+				"contextMenuLabelCode": null,
+				"route": "/pdna/disaster_type-mangement"
+			},
+			{
+				"labelCode": "pdna.entity",
+				"id": "ENTITY",
+				"tableName": "ENTITY",
+				"menuItemLevel": 1,
+				"order": 2,
+				"permissionCode": "yes",
+				"readOnly": true,
+				"contextMenuLabelCode": null,
+				"route": "/pdna/entity-management"
+			},
+			{
+				"labelCode": "pdna.asset_type",
+				"id": "ASSET_TYPE",
+				"tableName": "ASSET_TYPE",
+				"menuItemLevel": 1,
+				"order": 2,
+				"permissionCode": "yes",
+				"readOnly": true,
+				"contextMenuLabelCode": null,
+				"route": "/pdna/asset_type-management"
+			},
+			{
+				"labelCode": "pdna.entity",
+				"id": "ENTITY",
+				"tableName": "ENTITY",
+				"menuItemLevel": 1,
+				"order": 2,
+				"permissionCode": "yes",
+				"readOnly": true,
+				"contextMenuLabelCode": null,
+				"route": "/pdna/entity-management"
+			},
+			{
+				"labelCode": "pdna.asset_claim",
+				"id": "ASSET_CLAIM",
+				"tableName": "ASSET_CLAIM",
+				"menuItemLevel": 1,
+				"order": 2,
+				"permissionCode": "yes",
+				"readOnly": true,
+				"contextMenuLabelCode": null,
+				"route": "/pdna/asset_claim-management"
+			}
+		]
+	}
+}

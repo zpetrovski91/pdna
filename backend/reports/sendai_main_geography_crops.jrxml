@@ -1,0 +1,411 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="sendai_main_geography_crops" pageWidth="1000" pageHeight="800" columnWidth="1000" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="82bf48a4-4bb0-4e21-b60d-be9d32634eee">
+	<property name="ireport.zoom" value="1.5"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<parameter name="locale_code" class="java.lang.String"/>
+	<parameter name="output_type" class="java.lang.String"/>
+	<parameter name="path" class="java.lang.String"/>
+	<parameter name="year" class="java.lang.String"/>
+	<parameter name="disaster_obj_id" class="java.lang.Long"/>
+	<parameter name="location" class="java.lang.String"/>
+	<queryString>
+		<![CDATA[select pdna.translatecodevalue(vlock.level_3,'MUNICIPALITY',$P{locale_code}) as district,
+v.year as "year",
+'Report1' as report,
+SUM(claim_calc.total_cost)AS total_cost,
+sum(asset_claim.damaged_units) as damaged_units,
+sum(asset_claim.destroyed_units) as destroyed_units
+FROM pdna.vdisaster v
+JOIN pdna.vdisaster_claim vc ON v.object_id = vc.parent_id
+JOIN pdna.vasset_claim asset_claim ON asset_claim.parent_id = vc.object_id
+join pdna.vlocation vlock on (vlock.object_id = asset_claim.location_obj_id)
+JOIN pdna.vasset_type vt ON vt.object_id = asset_claim.asset_type_id
+JOIN pdna.vclaim_calculation claim_calc ON claim_calc.parent_id = asset_claim.object_id
+WHERE NOW() < v.dt_delete
+  AND NOW() < vc.dt_delete
+  AND NOW() < asset_claim.dt_delete
+  AND NOW() < claim_calc.dt_delete
+  AND NOW() < vt.dt_delete
+  and now() < vlock.dt_delete
+  AND vt.subsector = '2'
+ and case
+	    		when $P{location} <> '0' then vlock.level_4 like $P{location}
+	    		else true
+    		end
+  AND v.year = $P{year}
+GROUP BY vlock.level_3,v."year"
+union all
+select pdna.translatecodevalue(vlock.level_3,'MUNICIPALITY',$P{locale_code}) as district,
+v.year as "year",
+'Report2' as report,
+SUM(claim_calc.total_cost)AS total_cost,
+sum(asset_claim.damaged_units) as damaged_units,
+sum(asset_claim.destroyed_units) as destroyed_units
+FROM pdna.vdisaster v
+JOIN pdna.vdisaster_claim vc ON v.object_id = vc.parent_id
+JOIN pdna.vasset_claim asset_claim ON asset_claim.parent_id = vc.object_id
+join pdna.vlocation vlock on (vlock.object_id = asset_claim.location_obj_id)
+JOIN pdna.vasset_type vt ON vt.object_id = asset_claim.asset_type_id
+JOIN pdna.vclaim_calculation claim_calc ON claim_calc.parent_id = asset_claim.object_id
+WHERE NOW() < v.dt_delete
+  AND NOW() < vc.dt_delete
+  AND NOW() < asset_claim.dt_delete
+  AND NOW() < claim_calc.dt_delete
+  AND NOW() < vt.dt_delete
+  and now() < vlock.dt_delete
+  AND vt.subsector = '2'
+  and v.object_id = $P{disaster_obj_id}
+ and case
+	    		when $P{location} <> '0' then vlock.level_4 like $P{location}
+	    		else true
+    		end
+  AND v.year = $P{year}
+GROUP BY vlock.level_3,v."year"]]>
+	</queryString>
+	<field name="district" class="java.lang.String"/>
+	<field name="year" class="java.lang.String"/>
+	<field name="report" class="java.lang.String"/>
+	<field name="total_cost" class="java.math.BigDecimal"/>
+	<field name="damaged_units" class="java.math.BigDecimal"/>
+	<field name="destroyed_units" class="java.math.BigDecimal"/>
+	<variable name="TOTAL_UNITS" class="java.math.BigDecimal" incrementType="Column" calculation="Sum">
+		<variableExpression><![CDATA[$F{damaged_units}.add($F{destroyed_units})]]></variableExpression>
+		<initialValueExpression><![CDATA[1]]></initialValueExpression>
+	</variable>
+	<variable name="TOTAL_DL_SUMMARY" class="java.math.BigDecimal" calculation="Sum">
+		<variableExpression><![CDATA[$F{total_cost}]]></variableExpression>
+	</variable>
+	<variable name="TOTAL_DAMAGE_SUMMARY" class="java.lang.Integer" calculation="Sum">
+		<variableExpression><![CDATA[$F{damaged_units}]]></variableExpression>
+	</variable>
+	<variable name="TOTAL_LOSS_SUMMARY" class="java.lang.Integer" calculation="Sum">
+		<variableExpression><![CDATA[$F{destroyed_units}]]></variableExpression>
+	</variable>
+	<variable name="TOTAL_UNITS_SUMMARY" class="java.lang.Integer" calculation="Sum">
+		<variableExpression><![CDATA[$V{TOTAL_UNITS}]]></variableExpression>
+	</variable>
+	<columnHeader>
+		<band height="62" splitType="Stretch">
+			<staticText>
+				<reportElement mode="Opaque" x="0" y="23" width="50" height="39" forecolor="#FFFFFF" backcolor="#4CA3A2" uuid="49436760-c995-4e19-9adf-1ea9b03c4307"/>
+				<box leftPadding="3">
+					<pen lineColor="#000000"/>
+					<topPen lineWidth="1.0" lineColor="#000000"/>
+					<leftPen lineWidth="1.0" lineColor="#000000"/>
+					<bottomPen lineWidth="1.0" lineColor="#000000"/>
+					<rightPen lineWidth="1.0" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="DejaVu Sans" isBold="true"/>
+				</textElement>
+				<text><![CDATA[#]]></text>
+			</staticText>
+			<textField>
+				<reportElement mode="Opaque" x="452" y="23" width="223" height="21" forecolor="#FFFFFF" backcolor="#4CA3A2" uuid="1182ea7d-e53f-432f-b796-b7b1c3a7585d"/>
+				<box>
+					<topPen lineWidth="1.0" lineColor="#000000"/>
+					<leftPen lineWidth="1.0" lineColor="#000000"/>
+					<bottomPen lineWidth="1.0" lineColor="#000000"/>
+					<rightPen lineWidth="1.0" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="DejaVu Sans"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{locale_code}.equals("en_US") ? "Hectares" : $P{locale_code}.equals("ky_KY") ? "гектар" : "гектары"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement mode="Opaque" x="0" y="0" width="675" height="23" forecolor="#FFFFFF" backcolor="#4CA3A2" uuid="0d392dcc-9716-4511-aaf5-495e4f15bcdb"/>
+				<box>
+					<topPen lineWidth="1.0" lineColor="#000000"/>
+					<leftPen lineWidth="1.0" lineColor="#000000"/>
+					<bottomPen lineWidth="1.0" lineColor="#000000"/>
+					<rightPen lineWidth="1.0" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="DejaVu Sans"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{locale_code}.equals("en_US") ? "Crops" : $P{locale_code}.equals("ky_KY") ? "Түшүм" : "Урожай"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement mode="Opaque" x="605" y="44" width="70" height="18" forecolor="#FFFFFF" backcolor="#4CA3A2" uuid="61af3b98-261e-4413-85be-fe6c4a06a5d0"/>
+				<box>
+					<topPen lineWidth="1.0" lineColor="#000000"/>
+					<leftPen lineWidth="1.0" lineColor="#000000"/>
+					<bottomPen lineWidth="1.0" lineColor="#000000"/>
+					<rightPen lineWidth="1.0" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="DejaVu Sans"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{locale_code}.equals("en_US") ? "Destroyed" : $P{locale_code}.equals("ky_KY") ? "Жок кылынган" : "Уничтоженные"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement mode="Opaque" x="50" y="23" width="121" height="39" forecolor="#FFFFFF" backcolor="#4CA3A2" uuid="2a44328e-a1f9-42ce-af23-bed417214234"/>
+				<box>
+					<topPen lineWidth="1.0" lineColor="#000000"/>
+					<leftPen lineWidth="1.0" lineColor="#000000"/>
+					<bottomPen lineWidth="1.0" lineColor="#000000"/>
+					<rightPen lineWidth="1.0" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="DejaVu Sans"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{locale_code}.equals("en_US") ? "Geography" : $P{locale_code}.equals("ky_KY") ? "Географиялык" : "Географический"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement mode="Opaque" x="171" y="23" width="87" height="39" forecolor="#FFFFFF" backcolor="#4CA3A2" uuid="ee5b818e-97ec-4733-9685-7747ad2deb58"/>
+				<box>
+					<topPen lineWidth="1.0" lineColor="#000000"/>
+					<leftPen lineWidth="1.0" lineColor="#000000"/>
+					<bottomPen lineWidth="1.0" lineColor="#000000"/>
+					<rightPen lineWidth="1.0" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="DejaVu Sans"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{locale_code}.equals("en_US") ? "Year" : $P{locale_code}.equals("ky_KY") ? "Жыл" : "Год"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement mode="Opaque" x="452" y="44" width="82" height="18" forecolor="#FFFFFF" backcolor="#4CA3A2" uuid="c82cf129-1e57-47db-ad20-8a3f6e5e1153"/>
+				<box>
+					<topPen lineWidth="1.0" lineColor="#000000"/>
+					<leftPen lineWidth="1.0" lineColor="#000000"/>
+					<bottomPen lineWidth="1.0" lineColor="#000000"/>
+					<rightPen lineWidth="1.0" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="DejaVu Sans"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{locale_code}.equals("en_US") ? "Total" : $P{locale_code}.equals("ky_KY") ? "Бардыгы" : "Общий"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement mode="Opaque" x="258" y="23" width="96" height="39" forecolor="#FFFFFF" backcolor="#4CA3A2" uuid="69f81aaa-0173-42de-8834-1391eea925a4"/>
+				<box>
+					<topPen lineWidth="1.0" lineColor="#000000"/>
+					<leftPen lineWidth="1.0" lineColor="#000000"/>
+					<bottomPen lineWidth="1.0" lineColor="#000000"/>
+					<rightPen lineWidth="1.0" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="DejaVu Sans"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{locale_code}.equals("en_US") ? "Monetary value (LCU)" : $P{locale_code}.equals("ky_KY") ? "Акча наркы (LCU)" : "Денежная стоимость (LCU)"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement mode="Opaque" x="354" y="23" width="98" height="39" forecolor="#FFFFFF" backcolor="#4CA3A2" uuid="6bd2bb70-f613-433f-9aba-61423e0cf5f1"/>
+				<box>
+					<topPen lineWidth="1.0" lineColor="#000000"/>
+					<leftPen lineWidth="1.0" lineColor="#000000"/>
+					<bottomPen lineWidth="1.0" lineColor="#000000"/>
+					<rightPen lineWidth="1.0" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="DejaVu Sans"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{locale_code}.equals("en_US") ? "Monetary value (USD)" : $P{locale_code}.equals("ky_KY") ? "Акча наркы (USD)" : "Денежная стоимость (USD)"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement mode="Opaque" x="534" y="44" width="71" height="18" forecolor="#FFFFFF" backcolor="#4CA3A2" uuid="cfbf1fdb-37da-4579-9140-f397347a0798"/>
+				<box>
+					<topPen lineWidth="1.0" lineColor="#000000"/>
+					<leftPen lineWidth="1.0" lineColor="#000000"/>
+					<bottomPen lineWidth="1.0" lineColor="#000000"/>
+					<rightPen lineWidth="1.0" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="DejaVu Sans"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{locale_code}.equals("en_US") ? "Damaged" : $P{locale_code}.equals("ky_KY") ? "Бузулган" : "Поврежденный"]]></textFieldExpression>
+			</textField>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="21" splitType="Stretch">
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="258" y="0" width="96" height="21" uuid="84ad4da2-0cb2-41a5-b2d8-11df24814e18"/>
+				<box leftPadding="3" rightPadding="3">
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="DejaVu Sans" isBold="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{total_cost}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="354" y="0" width="98" height="21" uuid="d877f638-7438-44b8-9c32-f34f7d22f9fb"/>
+				<box>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font isBold="false"/>
+				</textElement>
+				<text><![CDATA[N/A]]></text>
+			</staticText>
+			<textField isStretchWithOverflow="true" pattern="###0" isBlankWhenNull="true">
+				<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="534" y="0" width="71" height="21" uuid="49fa8c22-271f-4392-91b9-3ec446da20bb"/>
+				<box leftPadding="3" rightPadding="3">
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="DejaVu Sans" isBold="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{damaged_units}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="0" y="0" width="50" height="21" uuid="b6c64116-9eff-49eb-a7a8-0421ca363bd0"/>
+				<box leftPadding="3">
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font fontName="DejaVu Sans" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{report}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="171" y="0" width="87" height="21" uuid="ffda60ef-7d96-4b85-aa3d-e27e5bca80f7"/>
+				<box leftPadding="3">
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font fontName="DejaVu Sans" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{year}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" pattern="###0" isBlankWhenNull="true">
+				<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="605" y="0" width="70" height="21" uuid="d74dab2f-6f9b-44ff-b44f-35cf103670f9"/>
+				<box leftPadding="3" rightPadding="3">
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="DejaVu Sans" isBold="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{destroyed_units}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="50" y="0" width="121" height="21" uuid="36d8914e-ed05-49d9-823c-cd4187458fe5"/>
+				<box leftPadding="3">
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font fontName="DejaVu Sans" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{district}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" pattern="###0" isBlankWhenNull="true">
+				<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="452" y="0" width="82" height="21" uuid="fe68a210-625d-4666-aad1-94713f41f780"/>
+				<box leftPadding="3" rightPadding="3">
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="DejaVu Sans" isBold="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$V{TOTAL_UNITS}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<summary>
+		<band height="20">
+			<textField pattern="###0">
+				<reportElement mode="Opaque" x="605" y="0" width="70" height="20" forecolor="#FFFFFF" backcolor="#FF0000" uuid="062ba7b5-2e21-43c0-9527-3c6a4a9c09a7"/>
+				<box rightPadding="3">
+					<pen lineColor="#000000"/>
+					<topPen lineWidth="1.0" lineColor="#000000"/>
+					<leftPen lineWidth="1.0" lineColor="#000000"/>
+					<bottomPen lineWidth="1.0" lineColor="#000000"/>
+					<rightPen lineWidth="1.0" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="DejaVu Sans"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$V{TOTAL_LOSS_SUMMARY}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement mode="Opaque" x="354" y="0" width="98" height="20" forecolor="#FFFFFF" backcolor="#FF0000" uuid="9061998a-dc05-4ee8-a710-fb1f08369536"/>
+				<box>
+					<pen lineColor="#000000"/>
+					<topPen lineWidth="1.0" lineColor="#000000"/>
+					<leftPen lineWidth="1.0" lineColor="#000000"/>
+					<bottomPen lineWidth="1.0" lineColor="#000000"/>
+					<rightPen lineWidth="1.0" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="DejaVu Sans" isBold="true"/>
+				</textElement>
+				<text><![CDATA[N/A]]></text>
+			</staticText>
+			<textField pattern="###0">
+				<reportElement mode="Opaque" x="534" y="0" width="71" height="20" forecolor="#FFFFFF" backcolor="#FF0000" uuid="c8bb6fb5-14af-4e46-947f-cc63c7ebbc56"/>
+				<box leftPadding="0" rightPadding="3">
+					<pen lineWidth="1.0" lineColor="#000000"/>
+					<topPen lineWidth="1.0" lineColor="#000000"/>
+					<leftPen lineWidth="1.0" lineColor="#000000"/>
+					<bottomPen lineWidth="1.0" lineColor="#000000"/>
+					<rightPen lineWidth="1.0" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="DejaVu Sans"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$V{TOTAL_DAMAGE_SUMMARY}]]></textFieldExpression>
+			</textField>
+			<textField pattern="###0.00">
+				<reportElement mode="Opaque" x="258" y="0" width="96" height="20" forecolor="#FFFFFF" backcolor="#FF0000" uuid="a7a081d4-723c-4608-b725-f60c22edb2a9"/>
+				<box rightPadding="3">
+					<pen lineColor="#000000"/>
+					<topPen lineWidth="1.0" lineColor="#000000"/>
+					<leftPen lineWidth="1.0" lineColor="#000000"/>
+					<bottomPen lineWidth="1.0" lineColor="#000000"/>
+					<rightPen lineWidth="1.0" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="DejaVu Sans"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$V{TOTAL_DL_SUMMARY}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement mode="Opaque" x="452" y="0" width="82" height="20" forecolor="#FFFFFF" backcolor="#FF0000" uuid="37dd716c-f8a3-40a3-a6c5-0b983cb1c817"/>
+				<box rightPadding="3">
+					<pen lineColor="#000000"/>
+					<topPen lineWidth="1.0" lineColor="#000000"/>
+					<leftPen lineWidth="1.0" lineColor="#000000"/>
+					<bottomPen lineWidth="1.0" lineColor="#000000"/>
+					<rightPen lineWidth="1.0" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="DejaVu Sans"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$V{TOTAL_UNITS_SUMMARY}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement mode="Opaque" x="0" y="0" width="258" height="20" forecolor="#FFFFFF" backcolor="#FF0000" uuid="bda6cb9b-d52e-4818-89e9-e71b1bcf73ed"/>
+				<box>
+					<pen lineWidth="1.0" lineColor="#000000"/>
+					<topPen lineWidth="1.0" lineColor="#000000"/>
+					<leftPen lineWidth="1.0" lineColor="#000000"/>
+					<bottomPen lineWidth="1.0" lineColor="#000000"/>
+					<rightPen lineWidth="1.0" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="DejaVu Sans"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{locale_code}.equals("en_US") ? "Total" : $P{locale_code}.equals("ky_KY") ? "Бардыгы" : "Всего"]]></textFieldExpression>
+			</textField>
+		</band>
+	</summary>
+</jasperReport>

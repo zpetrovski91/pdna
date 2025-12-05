@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="claim_location_subreport" pageWidth="555" pageHeight="842" columnWidth="555" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="8018ad5f-42fe-4da6-b5df-8988fae429d4">
+	<property name="ireport.zoom" value="1.0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<parameter name="path" class="java.lang.String"/>
+	<parameter name="OBJECT_ID" class="java.lang.Long"/>
+	<parameter name="label_code" class="java.lang.String"/>
+	<queryString>
+		<![CDATA[SELECT
+row_number() OVER () rownum,
+vsvarog_labels."label_text"
+FROM ((("pdna"."vdisaster_claim" INNER JOIN "pdna"."vsvarog_link"
+	  ON vsvarog_link."link_obj_id_2" = vdisaster_claim."object_id")
+	  INNER JOIN "pdna"."varea_location" ON varea_location."object_id" = vsvarog_link."link_obj_id_1")
+	  INNER JOIN "pdna"."vsvarog_codes" ON vsvarog_codes."code_value" = varea_location."municipality"
+	  OR vsvarog_codes."code_value" = varea_location."region"
+	  OR  vsvarog_codes."code_value" = varea_location."community"
+	  OR  vsvarog_codes."code_value" = varea_location."state"
+	  OR  vsvarog_codes."code_value" = varea_location."village")
+	  INNER JOIN "pdna"."vsvarog_labels" ON vsvarog_labels."label_code" = vsvarog_codes."label_code"
+WHERE vdisaster_claim."dt_delete" >= '9999-12-31'
+	AND vsvarog_link."dt_delete" >= '9999-12-31'
+	AND vsvarog_link."dt_delete" >= '9999-12-31'
+	AND vdisaster_claim."object_id" = $P{OBJECT_ID}
+	AND vsvarog_labels."label_code" LIKE $P{label_code}]]>
+	</queryString>
+	<field name="rownum" class="java.lang.Long"/>
+	<field name="label_text" class="java.lang.String"/>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<detail>
+		<band height="15" splitType="Stretch">
+			<textField isBlankWhenNull="true">
+				<reportElement x="3" y="0" width="20" height="12" uuid="93e82af5-9662-4048-acbe-65fdbe3f99ec"/>
+				<textElement>
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{rownum}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="18" y="0" width="439" height="15" uuid="ba2bc22b-7fb7-441a-8e0f-87adfe290284"/>
+				<textFieldExpression><![CDATA[$F{label_text}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+</jasperReport>

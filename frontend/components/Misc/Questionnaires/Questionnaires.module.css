@@ -1,0 +1,18 @@
+.container {
+  overflow: auto;
+}
+
+.badge-green {
+  color: #ffffff;
+  background-color: #0a6259;
+}
+
+.has-questions {
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.has-questions:hover {
+  color: #000000af;
+  transition: ease-in-out 0.2s;
+}

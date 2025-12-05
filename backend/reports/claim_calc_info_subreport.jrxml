@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="claim_calc_info_subreport" pageWidth="555" pageHeight="842" whenNoDataType="NoDataSection" columnWidth="555" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="a465ba50-84b0-4336-92f1-9f538daa35bb">
+	<property name="ireport.zoom" value="1.0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<parameter name="path" class="java.lang.String"/>
+	<parameter name="OBJECT_ID" class="java.lang.Long"/>
+	<queryString>
+		<![CDATA[SELECT
+row_number() OVER () rownum,
+vasset_claim."property_name",
+vclaim_calculation."total_expected_value",
+vclaim_calculation."damage_cost",
+vclaim_calculation."recovery_cost",
+vclaim_calculation."replacement_cost",
+vclaim_calculation."total_cost",
+vdisaster_claim."target"
+FROM (("pdna"."vclaim_calculation" LEFT OUTER JOIN "pdna"."vasset_claim" ON vasset_claim."object_id" = vclaim_calculation."asset_claim_id") LEFT OUTER JOIN "pdna"."vdisaster_claim" ON  vasset_claim."parent_id" = vdisaster_claim."object_id")
+WHERE vclaim_calculation."dt_delete" >= '9999-12-31'
+AND (vasset_claim."parent_id" = $P{OBJECT_ID}
+OR vclaim_calculation."disaster_claim_id" = $P{OBJECT_ID})]]>
+	</queryString>
+	<field name="rownum" class="java.lang.Long"/>
+	<field name="property_name" class="java.lang.String"/>
+	<field name="total_expected_value" class="java.math.BigDecimal"/>
+	<field name="damage_cost" class="java.math.BigDecimal"/>
+	<field name="recovery_cost" class="java.math.BigDecimal"/>
+	<field name="replacement_cost" class="java.math.BigDecimal"/>
+	<field name="total_cost" class="java.math.BigDecimal"/>
+	<field name="target" class="java.lang.String"/>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<detail>
+		<band height="89" splitType="Stretch">
+			<rectangle>
+				<reportElement mode="Opaque" x="0" y="21" width="555" height="20" backcolor="#B55474" uuid="6d18dae7-fdf1-4d6e-b7b7-8db677d66198">
+					<printWhenExpression><![CDATA[$F{property_name}==null]]></printWhenExpression>
+				</reportElement>
+				<graphicElement>
+					<pen lineStyle="Solid" lineColor="#E31A20"/>
+				</graphicElement>
+			</rectangle>
+			<textField>
+				<reportElement x="21" y="1" width="475" height="20" forecolor="#0D1413" uuid="f40686d3-b406-49c3-823f-7d21712137fe"/>
+				<textElement textAlignment="Left" markup="html">
+					<font size="12" isBold="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA[($F{property_name}!=null)?$F{property_name}:"<b>TOTAL</b>"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="4" y="1" width="17" height="20" uuid="26bbf146-7f79-4593-a5f0-a6b1a957c6c2">
+					<printWhenExpression><![CDATA[$F{property_name}==null]]></printWhenExpression>
+				</reportElement>
+				<textElement>
+					<font size="13" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA['*']]></textFieldExpression>
+			</textField>
+			<line>
+				<reportElement x="-1" y="66" width="555" height="1" forecolor="#2A9F85" uuid="0834db3f-f7db-4c13-84b4-a39dba930313">
+					<printWhenExpression><![CDATA[$F{property_name}!=null]]></printWhenExpression>
+				</reportElement>
+				<graphicElement>
+					<pen lineStyle="Dashed"/>
+				</graphicElement>
+			</line>
+			<textField>
+				<reportElement x="10" y="46" width="112" height="20" uuid="e8f62edc-ec27-45c6-8e20-a30dda8bd50b"/>
+				<textElement>
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{total_expected_value}+" AMD"]]></textFieldExpression>
+			</textField>
+			<rectangle>
+				<reportElement mode="Opaque" x="0" y="21" width="554" height="20" backcolor="#4CA3A2" uuid="8ceb8bac-7137-4377-a2e4-628c92de67b1">
+					<printWhenExpression><![CDATA[$F{property_name}!=null]]></printWhenExpression>
+				</reportElement>
+				<graphicElement>
+					<pen lineStyle="Solid" lineColor="#31BEB4"/>
+				</graphicElement>
+			</rectangle>
+			<textField>
+				<reportElement x="455" y="46" width="83" height="20" uuid="4218d31b-b3a7-405c-ab4c-c4f8a56e749d"/>
+				<textElement>
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{total_cost}+" AMD"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="4" y="1" width="35" height="20" uuid="12a16ace-13ab-479f-862e-e0301df2d6e2">
+					<printWhenExpression><![CDATA[$F{property_name}!=null]]></printWhenExpression>
+				</reportElement>
+				<textElement>
+					<font size="12"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{rownum}]]></textFieldExpression>
+			</textField>
+			<line>
+				<reportElement x="-1" y="66" width="555" height="1" forecolor="#2A9F85" uuid="eefd7c08-f08f-4d44-aaf0-f2cf20352cd8">
+					<printWhenExpression><![CDATA[$F{property_name}==null]]></printWhenExpression>
+				</reportElement>
+				<graphicElement>
+					<pen lineStyle="Double" lineColor="#E31A20"/>
+				</graphicElement>
+			</line>
+			<textField>
+				<reportElement x="235" y="46" width="110" height="20" uuid="7feda839-53e8-4623-8e0c-316ff6b35a6b"/>
+				<textElement>
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{recovery_cost}+" AMD"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="122" y="46" width="100" height="20" uuid="020340c8-6029-4a14-b96d-b4d17d1e4722"/>
+				<textElement>
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{damage_cost}+" AMD"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="345" y="46" width="110" height="20" uuid="12255303-b236-4d28-b97f-9bb37e9c78c2"/>
+				<textElement>
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{replacement_cost}+" AMD"]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="235" y="21" width="100" height="20" forecolor="#FEFEFE" uuid="9d396b9b-d205-4d47-9018-5bfc0355afe8"/>
+				<textElement>
+					<font size="12"/>
+				</textElement>
+				<text><![CDATA[Recovery cost:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="455" y="21" width="70" height="20" forecolor="#FEFEFE" uuid="2500a3e4-28b5-453c-8a22-d4278c7b3457"/>
+				<textElement>
+					<font size="12"/>
+				</textElement>
+				<text><![CDATA[Total cost]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="345" y="21" width="100" height="20" forecolor="#FEFEFE" uuid="770555d1-7f35-4202-bc2e-7ee0fed94850"/>
+				<textElement>
+					<font size="12"/>
+				</textElement>
+				<text><![CDATA[Replacement cost:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="10" y="21" width="125" height="20" forecolor="#FEFEFE" uuid="f28d4e71-e2f7-4f84-90d9-1c7a571f318c"/>
+				<textElement>
+					<font size="12"/>
+				</textElement>
+				<text><![CDATA[Total expected income:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="122" y="21" width="100" height="20" forecolor="#FEFEFE" uuid="1967f1f4-818f-4801-bec0-3717c5c6fa4c"/>
+				<textElement>
+					<font size="12"/>
+				</textElement>
+				<text><![CDATA[Danage cost:]]></text>
+			</staticText>
+		</band>
+	</detail>
+	<noData>
+		<band height="74">
+			<textField>
+				<reportElement x="0" y="24" width="555" height="20" forecolor="#0D1413" uuid="98e16fdd-2858-4482-8acf-af187ec183af"/>
+				<textElement textAlignment="Center" markup="html">
+					<font size="15" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["No calculations found"]]></textFieldExpression>
+			</textField>
+		</band>
+	</noData>
+</jasperReport>

@@ -1,0 +1,371 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="claim_assets_calc_subreport" pageWidth="802" pageHeight="594" orientation="Landscape" whenNoDataType="NoDataSection" columnWidth="802" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="a465ba50-84b0-4336-92f1-9f538daa35bb">
+	<property name="ireport.zoom" value="1.5"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<parameter name="path" class="java.lang.String"/>
+	<parameter name="OBJECT_ID" class="java.lang.Long"/>
+	<queryString>
+		<![CDATA[SELECT
+row_number() OVER () rownum,
+case when claim."cadastral_munic" is null and claim."cadastral_division" is null then claim."cadastral_parcel"
+ 	when claim."cadastral_munic" is not null and claim."cadastral_division" is null then claim."cadastral_munic" || ', ' ||claim."cadastral_parcel"
+ 	when claim."cadastral_munic" is null and claim."cadastral_division" is not null then claim."cadastral_division" || ', ' ||claim."cadastral_parcel"
+	else claim."cadastral_munic" || ', ' || claim."cadastral_division" || ', ' ||claim."cadastral_parcel"
+end cad,
+claim."cadastral_munic",
+claim."cadastral_division",
+claim."cadastral_parcel",
+type.name as name,
+type.asset_name as asset_name,
+CONCAT(claim.property_name,'-',type.asset_name)as full_description,
+case when claim."unit" = '21' then 'kg'
+	when claim."unit" = '22' then 't'
+	when claim."unit" = '12' then 'ha'
+	when claim."unit" = '13' then 'm2'
+	when claim."unit" = '31' then 'm3'
+	when claim."unit" = '41' then 'm'
+	when claim."unit" = '42' then 'km'
+	else 'other'
+end unit,
+COALESCE(claim."note",'') as note,
+claim."damaged_units",
+claim."destroyed_units"
+FROM "pdna".vclaim_calculation calc
+	LEFT OUTER JOIN "pdna".vasset_claim claim ON claim.object_id = calc.parent_id
+	LEFT OUTER JOIN "pdna".vasset_type type ON type.object_id = claim.asset_type_id
+WHERE calc."dt_delete" >= '9999-12-31'
+	AND claim."dt_delete" >= '9999-12-31'
+	AND type."dt_delete" >= '9999-12-31'
+	--AND claim."parent_id" = 18881
+	AND claim."parent_id" = $P{OBJECT_ID}]]>
+	</queryString>
+	<field name="rownum" class="java.lang.Long"/>
+	<field name="cad" class="java.lang.String"/>
+	<field name="cadastral_munic" class="java.lang.String"/>
+	<field name="cadastral_division" class="java.lang.String"/>
+	<field name="cadastral_parcel" class="java.lang.String"/>
+	<field name="name" class="java.lang.String"/>
+	<field name="asset_name" class="java.lang.String"/>
+	<field name="full_description" class="java.lang.String"/>
+	<field name="unit" class="java.lang.String"/>
+	<field name="note" class="java.lang.String"/>
+	<field name="damaged_units" class="java.math.BigDecimal"/>
+	<field name="destroyed_units" class="java.math.BigDecimal"/>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<columnHeader>
+		<band height="75">
+			<rectangle>
+				<reportElement mode="Opaque" x="0" y="15" width="802" height="30" backcolor="#4CA3A2" uuid="8ceb8bac-7137-4377-a2e4-628c92de67b1"/>
+				<graphicElement>
+					<pen lineStyle="Solid" lineColor="#31BEB4"/>
+				</graphicElement>
+			</rectangle>
+			<staticText>
+				<reportElement x="490" y="15" width="65" height="20" forecolor="#FEFEFE" uuid="9d396b9b-d205-4d47-9018-5bfc0355afe8"/>
+				<box topPadding="1" leftPadding="1" bottomPadding="1" rightPadding="1"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="10"/>
+				</textElement>
+				<text><![CDATA[UNIT]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="343" y="15" width="147" height="20" forecolor="#FEFEFE" uuid="2500a3e4-28b5-453c-8a22-d4278c7b3457"/>
+				<box topPadding="1" leftPadding="1" bottomPadding="1" rightPadding="1"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="10"/>
+				</textElement>
+				<text><![CDATA[DETAILED DESCRIPTION]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="176" y="15" width="167" height="20" forecolor="#FEFEFE" uuid="770555d1-7f35-4202-bc2e-7ee0fed94850"/>
+				<box topPadding="1" leftPadding="1" bottomPadding="1" rightPadding="1"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="10"/>
+				</textElement>
+				<text><![CDATA[ASSET DESCRIPTION]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="58" y="15" width="118" height="20" forecolor="#FEFEFE" uuid="f28d4e71-e2f7-4f84-90d9-1c7a571f318c"/>
+				<box topPadding="1" leftPadding="1" bottomPadding="1" rightPadding="1"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="10"/>
+				</textElement>
+				<text><![CDATA[LOCATION]]></text>
+			</staticText>
+			<rectangle>
+				<reportElement mode="Transparent" x="555" y="15" width="247" height="30" forecolor="#FFFFFF" backcolor="#FFFFFF" uuid="eaf7411e-f0fb-4afb-96b7-eeb731949ade"/>
+				<graphicElement>
+					<pen lineStyle="Solid" lineColor="#000000"/>
+				</graphicElement>
+			</rectangle>
+			<rectangle>
+				<reportElement mode="Opaque" x="0" y="45" width="802" height="30" backcolor="#9ED1CF" uuid="f0ba55f2-fdee-4a18-a723-4f41befdce7a"/>
+				<graphicElement>
+					<pen lineStyle="Solid" lineColor="#000000"/>
+				</graphicElement>
+			</rectangle>
+			<rectangle>
+				<reportElement mode="Transparent" x="0" y="45" width="58" height="30" forecolor="#FFFFFF" backcolor="#FFFFFF" uuid="815dd6d2-7f98-4034-956e-b6e5913b7d13"/>
+				<graphicElement>
+					<pen lineStyle="Solid" lineColor="#000000"/>
+				</graphicElement>
+			</rectangle>
+			<rectangle>
+				<reportElement mode="Transparent" x="58" y="45" width="118" height="30" forecolor="#FFFFFF" backcolor="#FFFFFF" uuid="45e07f7d-fc97-4eeb-8e34-61df52bc849a"/>
+				<graphicElement>
+					<pen lineStyle="Solid" lineColor="#000000"/>
+				</graphicElement>
+			</rectangle>
+			<rectangle>
+				<reportElement mode="Transparent" x="176" y="45" width="167" height="30" forecolor="#FFFFFF" backcolor="#FFFFFF" uuid="bbd68d63-9bfa-401b-80a3-e797c93e848e"/>
+				<graphicElement>
+					<pen lineStyle="Solid" lineColor="#000000"/>
+				</graphicElement>
+			</rectangle>
+			<rectangle>
+				<reportElement mode="Transparent" x="343" y="45" width="147" height="30" forecolor="#FFFFFF" backcolor="#FFFFFF" uuid="47a3abf4-5ef9-4dda-8890-979ecdb84c24"/>
+				<graphicElement>
+					<pen lineStyle="Solid" lineColor="#000000"/>
+				</graphicElement>
+			</rectangle>
+			<rectangle>
+				<reportElement mode="Transparent" x="490" y="45" width="65" height="30" forecolor="#FFFFFF" backcolor="#FFFFFF" uuid="15e1c632-aed9-4225-8289-03ddb10ad9b5"/>
+				<graphicElement>
+					<pen lineStyle="Solid" lineColor="#000000"/>
+				</graphicElement>
+			</rectangle>
+			<rectangle>
+				<reportElement mode="Transparent" x="555" y="45" width="89" height="30" forecolor="#FFFFFF" backcolor="#FFFFFF" uuid="1c53246b-e813-4f39-91e0-72381d9e5e29"/>
+				<graphicElement>
+					<pen lineStyle="Solid" lineColor="#000000"/>
+				</graphicElement>
+			</rectangle>
+			<rectangle>
+				<reportElement mode="Transparent" x="726" y="45" width="76" height="30" forecolor="#FFFFFF" backcolor="#FFFFFF" uuid="2a136814-aa12-4b50-bad0-2a2eca412c4e"/>
+				<graphicElement>
+					<pen lineStyle="Solid" lineColor="#000000"/>
+				</graphicElement>
+			</rectangle>
+			<rectangle>
+				<reportElement mode="Transparent" x="644" y="45" width="82" height="30" forecolor="#FFFFFF" backcolor="#FFFFFF" uuid="e81e5dce-f439-478f-bdd7-c5cc28dda303"/>
+				<graphicElement>
+					<pen lineStyle="Solid" lineColor="#000000"/>
+				</graphicElement>
+			</rectangle>
+			<staticText>
+				<reportElement x="0" y="47" width="58" height="28" uuid="6f6ce2b5-2057-4563-bbdf-ecabb00a8e13"/>
+				<box topPadding="1" leftPadding="1" bottomPadding="1" rightPadding="1"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<text><![CDATA[#]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="58" y="45" width="113" height="30" uuid="60b00edf-4020-4e84-87ba-03b7620bf684"/>
+				<box topPadding="1" leftPadding="1" bottomPadding="1" rightPadding="1"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<text><![CDATA[Cadastral identification]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="176" y="47" width="167" height="28" uuid="93cb0af7-5f25-4882-afc4-32097dee5421"/>
+				<box topPadding="1" leftPadding="1" bottomPadding="1" rightPadding="1"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<text><![CDATA[Type of affected asset]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="343" y="47" width="147" height="28" uuid="0c03debe-447e-4502-9c2a-e612253d1ed3"/>
+				<box topPadding="1" leftPadding="1" bottomPadding="1" rightPadding="1"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<text><![CDATA[Type, breed, model, class, etc.]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="490" y="47" width="65" height="28" uuid="2accc82b-6dfb-4d58-90a9-7031acd1ef79"/>
+				<box topPadding="1" leftPadding="1" bottomPadding="1" rightPadding="1"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<text><![CDATA[Unit]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="555" y="47" width="89" height="28" uuid="5adf5742-a799-4803-bc0e-d0bd0d8cd79d"/>
+				<box topPadding="1" leftPadding="1" bottomPadding="1" rightPadding="1"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<text><![CDATA[Destroyed]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="644" y="45" width="82" height="28" uuid="3933e963-e531-476b-80d0-f7fb68384e83"/>
+				<box topPadding="1" leftPadding="1" bottomPadding="1" rightPadding="1"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<text><![CDATA[Damaged]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="726" y="45" width="76" height="28" uuid="cb1b4a9c-0768-45a5-92b5-0f6b53af3447"/>
+				<box topPadding="1" leftPadding="1" bottomPadding="1" rightPadding="1"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<text><![CDATA[Damage level]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="555" y="15" width="247" height="20" forecolor="#FEFEFE" uuid="4ae29851-3bb5-4920-bbf0-3cdb8419919c"/>
+				<box topPadding="1" leftPadding="1" bottomPadding="1" rightPadding="1"/>
+				<textElement textAlignment="Center">
+					<font size="10"/>
+				</textElement>
+				<text><![CDATA[DISASTER EFFECTS]]></text>
+			</staticText>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="52" splitType="Stretch">
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="58" y="0" width="118" height="26" uuid="93504883-0b21-43d9-b181-6985e66ea342"/>
+				<box topPadding="1" leftPadding="3" bottomPadding="1" rightPadding="1">
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font fontName="DejaVu Sans" pdfEncoding="Cp1251" isPdfEmbedded="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{cad}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="176" y="0" width="167" height="26" uuid="65cf6a37-aeb2-419d-b55f-e2cea0f2afa2"/>
+				<box topPadding="1" leftPadding="3" bottomPadding="1" rightPadding="1">
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font fontName="DejaVu Sans" pdfEncoding="Cp1251" isPdfEmbedded="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{name}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="343" y="0" width="147" height="26" uuid="b5bc4e46-550f-497d-a24c-7a6e538e9c35"/>
+				<box topPadding="1" leftPadding="3" bottomPadding="1" rightPadding="1">
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font fontName="DejaVu Sans" pdfEncoding="Cp1251" isPdfEmbedded="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{asset_name}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="490" y="0" width="65" height="26" uuid="18062495-aa0e-4633-b74a-b1635b6d39ae"/>
+				<box topPadding="1" leftPadding="3" bottomPadding="1" rightPadding="1">
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font fontName="DejaVu Sans" pdfEncoding="Cp1251" isPdfEmbedded="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{unit}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="555" y="0" width="89" height="26" uuid="eabfe891-82da-4758-b4b5-ae036d91e29e"/>
+				<box topPadding="1" leftPadding="1" bottomPadding="1" rightPadding="3">
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="DejaVu Sans" pdfEncoding="Cp1251" isPdfEmbedded="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{destroyed_units}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="644" y="0" width="82" height="26" uuid="acada9f3-3759-4748-8587-44c9267b5e3a"/>
+				<box topPadding="1" leftPadding="1" bottomPadding="1" rightPadding="3">
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="DejaVu Sans" pdfEncoding="Cp1251" isPdfEmbedded="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{damaged_units}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="58" y="26" width="118" height="26" uuid="896c153f-5726-4872-9607-6514c0b27afe"/>
+				<box topPadding="1" leftPadding="1" bottomPadding="1" rightPadding="1">
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<paragraph leftIndent="2"/>
+				</textElement>
+				<text><![CDATA[Detailed description:]]></text>
+			</staticText>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="726" y="0" width="76" height="26" uuid="48959d7a-12ef-450d-be38-8e7a155697fd"/>
+				<box topPadding="1" leftPadding="1" bottomPadding="1" rightPadding="1">
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="DejaVu Sans" pdfEncoding="Cp1251" isPdfEmbedded="true"/>
+				</textElement>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="176" y="26" width="626" height="26" uuid="dfddfed2-72cb-4284-b933-ca203d717a92"/>
+				<box topPadding="1" leftPadding="1" bottomPadding="1" rightPadding="1">
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="DejaVu Sans" pdfEncoding="Cp1251" isPdfEmbedded="true"/>
+					<paragraph leftIndent="100"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{full_description}.trim()+$F{note}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="0" y="0" width="58" height="52" uuid="243e0c58-64c3-4933-84af-ddf67e8b0093"/>
+				<box>
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="DejaVu Sans" size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$V{REPORT_COUNT}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<noData>
+		<band height="74">
+			<textField>
+				<reportElement x="0" y="26" width="802" height="28" forecolor="#0D1413" uuid="98e16fdd-2858-4482-8acf-af187ec183af"/>
+				<textElement textAlignment="Center" markup="html">
+					<font size="15" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["No calculations found"]]></textFieldExpression>
+			</textField>
+		</band>
+	</noData>
+</jasperReport>

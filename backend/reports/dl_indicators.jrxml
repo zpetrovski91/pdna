@@ -1,0 +1,250 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="dl_indicators" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="ee6e8f93-400a-4b80-ab69-afd5b86778c3">
+	<property name="ireport.zoom" value="2.9230756500000066"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="149"/>
+	<parameter name="path" class="java.lang.String">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<parameter name="OBJECT_ID" class="java.lang.Long"/>
+	<parameter name="locale_code" class="java.lang.String"/>
+	<queryString>
+		<![CDATA[select v.name,
+getAvailableSubsectors($P{OBJECT_ID}) as av,
+getAvailableCategories($P{OBJECT_ID}) as ac
+from vdl_indicators vi
+join vdisaster v on (v.object_id = vi.parent_id)
+where now() < vi.dt_delete
+and now() < v.dt_delete
+and vi.calc_number = $P{OBJECT_ID}
+limit 1;]]>
+	</queryString>
+	<field name="name" class="java.lang.String"/>
+	<field name="av" class="java.lang.String"/>
+	<field name="ac" class="java.lang.String"/>
+	<title>
+		<band height="142" splitType="Stretch">
+			<textField>
+				<reportElement x="149" y="92" width="132" height="18" uuid="657f9038-a297-4e86-bde5-dce237bcb37b"/>
+				<textElement verticalAlignment="Bottom">
+					<font fontName="DejaVu Sans" size="12"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{name}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="149" y="110" width="121" height="17" uuid="3f2e6739-c4e2-4895-b640-081b8f39401e"/>
+				<textElement verticalAlignment="Bottom">
+					<font fontName="DejaVu Sans" size="12"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{OBJECT_ID}.toString()]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="12" y="73" width="49" height="19" uuid="80ddbe59-c164-4523-8d56-4e4604636e6c"/>
+				<textElement verticalAlignment="Bottom">
+					<font fontName="DejaVu Sans" size="12"/>
+				</textElement>
+				<text><![CDATA[Country]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="12" y="92" width="122" height="18" uuid="782055e0-eaf4-4119-b163-30cc1d47ea79"/>
+				<textElement verticalAlignment="Bottom">
+					<font fontName="DejaVu Sans" size="12"/>
+				</textElement>
+				<text><![CDATA[Disaster]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="12" y="110" width="122" height="17" uuid="3f2be6a6-0d67-44b5-9f26-30fe2fcf820c"/>
+				<textElement verticalAlignment="Bottom">
+					<font fontName="DejaVu Sans" size="12"/>
+				</textElement>
+				<text><![CDATA[Calculation number ]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="0" width="555" height="64" uuid="0c008fbb-f377-4746-9e0e-439abed711bf"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="DejaVu Sans" size="24" isBold="true" isUnderline="true"/>
+				</textElement>
+				<text><![CDATA[DAMAGE AND LOSS INDICATORS]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="395" y="90" width="48" height="20" uuid="d4f990e1-9379-4ccd-9810-0dde0cfd9f20"/>
+				<textElement>
+					<font fontName="DejaVu Sans" size="14"/>
+				</textElement>
+				<text><![CDATA[Date : ]]></text>
+			</staticText>
+			<textField pattern="dd/MM/yyyy">
+				<reportElement x="443" y="90" width="100" height="20" uuid="a5936dbf-83ce-417d-a819-527f7a535619"/>
+				<textElement>
+					<font fontName="DejaVu Sans" size="14"/>
+				</textElement>
+				<textFieldExpression><![CDATA[new java.util.Date()]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="149" y="73" width="70" height="19" uuid="5914f679-84b0-4476-a2a0-86897bc69f35"/>
+				<textElement verticalAlignment="Bottom">
+					<font fontName="DejaVu Sans" size="12"/>
+				</textElement>
+				<text><![CDATA[Kyrgyzstan]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="134" y="73" width="14" height="19" uuid="e2f46ac5-d0e0-479f-8cd3-aa6f3c12f426"/>
+				<textElement verticalAlignment="Bottom">
+					<font fontName="DejaVu Sans" size="12"/>
+				</textElement>
+				<text><![CDATA[:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="134" y="92" width="14" height="19" uuid="408d853d-7321-4190-a6da-9a3862b2f0b8"/>
+				<textElement verticalAlignment="Bottom">
+					<font fontName="DejaVu Sans" size="12"/>
+				</textElement>
+				<text><![CDATA[:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="134" y="110" width="14" height="17" uuid="b8fb9765-91c6-4d2f-8f1f-c51ff2f923be"/>
+				<textElement verticalAlignment="Bottom">
+					<font fontName="DejaVu Sans" size="12"/>
+				</textElement>
+				<text><![CDATA[:]]></text>
+			</staticText>
+		</band>
+	</title>
+	<detail>
+		<band height="17" splitType="Stretch">
+			<printWhenExpression><![CDATA[$F{ac}.contains("ANNUAL")]]></printWhenExpression>
+			<subreport>
+				<reportElement x="0" y="0" width="200" height="12" uuid="aedf71c8-3ce3-4576-ab14-8b7825ff36f0"/>
+				<subreportParameter name="locale_code">
+					<subreportParameterExpression><![CDATA[$P{locale_code}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="OBJECT_ID">
+					<subreportParameterExpression><![CDATA[$P{OBJECT_ID}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="path">
+					<subreportParameterExpression><![CDATA[$P{path}]]></subreportParameterExpression>
+				</subreportParameter>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression><![CDATA[$P{path} + "dl_indicators_annual_crops.jasper"]]></subreportExpression>
+			</subreport>
+			<break>
+				<reportElement x="0" y="12" width="100" height="1" uuid="9e4b9aa4-d4d7-4bfc-8a66-2ca1f4edd678"/>
+			</break>
+		</band>
+		<band height="20">
+			<printWhenExpression><![CDATA[$F{ac}.contains("PERRENIAL")]]></printWhenExpression>
+			<subreport>
+				<reportElement x="0" y="0" width="200" height="16" uuid="5c199400-26ec-4f25-b6a4-87bfa13ca25e"/>
+				<subreportParameter name="locale_code">
+					<subreportParameterExpression><![CDATA[$P{locale_code}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="OBJECT_ID">
+					<subreportParameterExpression><![CDATA[$P{OBJECT_ID}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="path">
+					<subreportParameterExpression><![CDATA[$P{path}]]></subreportParameterExpression>
+				</subreportParameter>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression><![CDATA[$P{path} + "dl_indicators_perrenial.jasper"]]></subreportExpression>
+			</subreport>
+			<break>
+				<reportElement x="0" y="16" width="100" height="1" uuid="2da6f201-d9c7-49b1-87ca-28c259f71368"/>
+			</break>
+		</band>
+		<band height="20">
+			<printWhenExpression><![CDATA[$F{av}.contains("2")]]></printWhenExpression>
+			<subreport>
+				<reportElement x="0" y="1" width="200" height="14" uuid="17986cf3-d3a7-4293-85bc-580f3d5fe5c6"/>
+				<subreportParameter name="locale_code">
+					<subreportParameterExpression><![CDATA[$P{locale_code}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="OBJECT_ID">
+					<subreportParameterExpression><![CDATA[$P{OBJECT_ID}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="path">
+					<subreportParameterExpression><![CDATA[$P{path}]]></subreportParameterExpression>
+				</subreportParameter>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression><![CDATA[$P{path} + "dl_indicators_livestock.jasper"]]></subreportExpression>
+			</subreport>
+			<break>
+				<reportElement x="0" y="14" width="100" height="1" uuid="00fca285-7531-4d95-84a8-4643fd357ef1"/>
+			</break>
+		</band>
+		<band height="31">
+			<printWhenExpression><![CDATA[$F{av}.contains("3")]]></printWhenExpression>
+			<subreport>
+				<reportElement x="0" y="0" width="200" height="22" uuid="76d20c9c-0267-464e-ae99-1bb4cad36b58"/>
+				<subreportParameter name="locale_code">
+					<subreportParameterExpression><![CDATA[$P{locale_code}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="OBJECT_ID">
+					<subreportParameterExpression><![CDATA[$P{OBJECT_ID}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="path">
+					<subreportParameterExpression><![CDATA[$P{path}]]></subreportParameterExpression>
+				</subreportParameter>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression><![CDATA[$P{path} + "dl_indicators_aquaculture.jasper"]]></subreportExpression>
+			</subreport>
+			<break>
+				<reportElement x="0" y="27" width="100" height="1" uuid="a59e63ce-0d74-4013-a100-5c4a7c68a04a"/>
+			</break>
+		</band>
+		<band height="24">
+			<printWhenExpression><![CDATA[$F{av}.contains("5")]]></printWhenExpression>
+			<subreport>
+				<reportElement x="0" y="0" width="200" height="19" uuid="73fd6a81-06ed-4184-abf7-4a7132073499"/>
+				<subreportParameter name="locale_code">
+					<subreportParameterExpression><![CDATA[$P{locale_code}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="OBJECT_ID">
+					<subreportParameterExpression><![CDATA[$P{OBJECT_ID}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="path">
+					<subreportParameterExpression><![CDATA[$P{path}]]></subreportParameterExpression>
+				</subreportParameter>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression><![CDATA[$P{path} + "dl_indicators_forestry.jasper"]]></subreportExpression>
+			</subreport>
+			<break>
+				<reportElement x="0" y="19" width="100" height="1" uuid="41d86598-79ab-4fb3-8874-6c0a5a64c736"/>
+			</break>
+		</band>
+		<band height="50">
+			<printWhenExpression><![CDATA[$F{av}.contains("6")]]></printWhenExpression>
+			<subreport>
+				<reportElement x="0" y="0" width="200" height="19" uuid="961f753c-1b5c-41d0-a481-bfb89112044c"/>
+				<subreportParameter name="locale_code">
+					<subreportParameterExpression><![CDATA[$P{locale_code}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="OBJECT_ID">
+					<subreportParameterExpression><![CDATA[$P{OBJECT_ID}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="path">
+					<subreportParameterExpression><![CDATA[$P{path}]]></subreportParameterExpression>
+				</subreportParameter>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression><![CDATA[$P{path} + "dl_indicators_items.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+	</detail>
+	<pageFooter>
+		<band height="50">
+			<textField evaluationTime="Report">
+				<reportElement x="523" y="35" width="40" height="15" uuid="37176390-30c5-4374-aac0-9d5433dede25"/>
+				<textElement>
+					<font fontName="DejaVu Sans" size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[" " + $V{PAGE_NUMBER}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="443" y="35" width="80" height="15" uuid="0da515a0-20c9-47ef-88b4-7b664e2305e3"/>
+				<textElement textAlignment="Right">
+					<font fontName="DejaVu Sans" size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$V{PAGE_NUMBER}+"/"]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageFooter>
+</jasperReport>

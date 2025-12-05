@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="dl_indicators_forestry" pageWidth="555" pageHeight="802" columnWidth="555" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="f17bbc83-4d88-48e8-9dff-698cf080b9dd">
+	<property name="ireport.zoom" value="2.0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<parameter name="locale_code" class="java.lang.String"/>
+	<parameter name="OBJECT_ID" class="java.lang.Long"/>
+	<parameter name="path" class="java.lang.String"/>
+	<queryString>
+		<![CDATA[select
+vi.indicator_code as indicator_code,
+getlabel(concat('indicator.',vi.indicator_code),$P{locale_code})as indicator_name ,
+case
+	when vi.indicator_code in ('5','7','8','10','11','14','15','16','18','22') then concat(vi.value,' %')
+	when vi.indicator_code in ('6','9','10','12','13','17','19','20','21','23','24') then concat('֏ ',vi.value)
+	when vi.indicator_code in ('1','2','4') then concat(vi.value,'')
+end as indicator_value
+from vdl_indicators vi
+join vdisaster v on (vi.parent_id = v.object_id)
+where now() < vi.dt_delete
+and now() < v.dt_delete
+and calc_number = $P{OBJECT_ID}
+and subsector = '5'
+order by indicator_code::numeric]]>
+	</queryString>
+	<field name="indicator_code" class="java.lang.String"/>
+	<field name="indicator_name" class="java.lang.String"/>
+	<field name="indicator_value" class="java.lang.String"/>
+	<columnHeader>
+		<band height="30" splitType="Stretch">
+			<rectangle>
+				<reportElement mode="Opaque" x="0" y="0" width="555" height="30" backcolor="#4CA3A2" uuid="6459e5a3-8518-4dd0-9a21-d7270f178414"/>
+				<graphicElement>
+					<pen lineStyle="Solid" lineColor="#31BEB4"/>
+				</graphicElement>
+			</rectangle>
+			<staticText>
+				<reportElement x="206" y="0" width="167" height="30" forecolor="#000000" uuid="4905f724-02b2-40cf-9aec-e44eab5a9025"/>
+				<box topPadding="1" leftPadding="1" bottomPadding="1" rightPadding="1">
+					<topPen lineWidth="1.0" lineColor="#000000"/>
+					<leftPen lineWidth="1.0" lineColor="#000000"/>
+					<bottomPen lineWidth="1.0" lineColor="#000000"/>
+					<rightPen lineWidth="1.0" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="DejaVu Sans" size="14" isBold="false"/>
+				</textElement>
+				<text><![CDATA[Forestry]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="0" width="32" height="30" forecolor="#000000" uuid="13cbcb7e-4b20-45ba-b885-7bbaf4960b5c"/>
+				<box>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<text><![CDATA[#]]></text>
+			</staticText>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="27" splitType="Stretch">
+			<textField isStretchWithOverflow="true">
+				<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="472" y="0" width="83" height="27" uuid="6cef46d5-1571-4b33-b680-8c5d8ad8d46f"/>
+				<box rightPadding="3">
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="DejaVu Sans"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{indicator_value}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="0" y="0" width="32" height="27" uuid="77f4ce64-9eb9-4782-b89c-fce9c5a67d14"/>
+				<box>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="DejaVu Sans"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{indicator_code}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true">
+				<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="32" y="0" width="440" height="27" uuid="8655b53e-dfc5-4dab-8084-86b301ecf124"/>
+				<box leftPadding="3">
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font fontName="DejaVu Sans"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{indicator_name}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+</jasperReport>

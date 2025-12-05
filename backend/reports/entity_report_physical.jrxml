@@ -1,0 +1,275 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="entity_report_physical" pageWidth="1370" pageHeight="595" orientation="Landscape" columnWidth="1330" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="7edbaa5b-a4c8-44cb-83b6-3ff9633265e7">
+	<property name="ireport.zoom" value="0.789993762918241"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<style name="AlternateRow" pattern="" fontName="SansSerif" pdfEncoding="Cp1252">
+		<conditionalStyle>
+			<conditionExpression><![CDATA[$V{REPORT_COUNT} % 2 == 0]]></conditionExpression>
+			<style mode="Transparent" backcolor="#CCCCCC" fontName="DejaVu Sans"/>
+		</conditionalStyle>
+	</style>
+	<parameter name="locale_code" class="java.lang.String" isForPrompting="false">
+		<defaultValueExpression><![CDATA["en_US"]]></defaultValueExpression>
+	</parameter>
+	<queryString>
+		<![CDATA[select
+	v.entity_name,
+	v.additional_name,
+	v.surname,
+	pdna.getlabel(pdna.getcodelabel(v.gender,
+	'ENTITY_GENDER'),
+	$P{locale_code}) as gender_label,
+	v.birth_date,
+	v.location,
+	v.address,
+	v.phone,
+	v.mobile,
+	v.identity_code
+from
+	pdna.ventity v
+where
+	now() < dt_delete
+	and v.entity_type = '1']]>
+	</queryString>
+	<field name="entity_name" class="java.lang.String"/>
+	<field name="additional_name" class="java.lang.String"/>
+	<field name="surname" class="java.lang.String"/>
+	<field name="gender_label" class="java.lang.String"/>
+	<field name="birth_date" class="java.sql.Date"/>
+	<field name="location" class="java.lang.String"/>
+	<field name="address" class="java.lang.String"/>
+	<field name="phone" class="java.lang.String"/>
+	<field name="mobile" class="java.lang.String"/>
+	<field name="identity_code" class="java.lang.String"/>
+	<pageHeader>
+		<band height="50">
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement stretchType="RelativeToTallestObject" x="0" y="0" width="1330" height="50" uuid="7160f05e-27d1-412b-ad6a-118f83f604ce"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="DejaVu Sans" size="14" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{locale_code}.equals("en_US") ? "Physical Entity Report" :
+$P{locale_code}.equals("ru_RU") ? "Отчет о физическом объекте" :
+$P{locale_code}.equals("ky_KY") ? "Физикалык объекти тууралуу отчет" : "UNKNOWN LANGUAGE"]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageHeader>
+	<columnHeader>
+		<band height="20" splitType="Stretch">
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement stretchType="RelativeToTallestObject" x="110" y="0" width="90" height="20" uuid="baeba52a-0826-4728-9304-8688f9ca934b"/>
+				<box>
+					<bottomPen lineWidth="1.25"/>
+				</box>
+				<textElement>
+					<font fontName="DejaVu Sans" isBold="true"/>
+					<paragraph leftIndent="3" rightIndent="3"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{locale_code}.equals("en_US") ? "Surname" :
+$P{locale_code}.equals("ru_RU") ? "Фамилия" :
+$P{locale_code}.equals("ky_KY") ? "Фамилиясы" : "Translation Missing"]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement stretchType="RelativeToTallestObject" x="624" y="0" width="125" height="20" uuid="1e89f567-fb9b-4d33-b4a9-17b11a0ecea0"/>
+				<box>
+					<bottomPen lineWidth="1.25"/>
+				</box>
+				<textElement>
+					<font fontName="DejaVu Sans" isBold="true"/>
+					<paragraph leftIndent="3" rightIndent="3"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{locale_code}.equals("en_US") ? "Address" :
+$P{locale_code}.equals("ru_RU") ? "Адрес" :
+$P{locale_code}.equals("ky_KY") ? "Дарек" : "Translation Missing"]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement stretchType="RelativeToTallestObject" x="20" y="0" width="90" height="20" uuid="39f86a97-0c84-41cd-8d8b-4da33ae034a9"/>
+				<box>
+					<bottomPen lineWidth="1.25"/>
+				</box>
+				<textElement>
+					<font fontName="DejaVu Sans" isBold="true"/>
+					<paragraph leftIndent="3" rightIndent="3"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{locale_code}.equals("en_US") ? "Name" :
+$P{locale_code}.equals("ru_RU") ? "Имя" :
+$P{locale_code}.equals("ky_KY") ? "Аты" : "Translation Missing"]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement stretchType="RelativeToTallestObject" x="749" y="0" width="406" height="20" uuid="61882774-9004-4308-97ec-8986303a4d4f"/>
+				<box>
+					<bottomPen lineWidth="1.25"/>
+				</box>
+				<textElement>
+					<font fontName="DejaVu Sans" isBold="true"/>
+					<paragraph leftIndent="3" rightIndent="3"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{locale_code}.equals("en_US") ? "Location" :
+$P{locale_code}.equals("ru_RU") ? "Местоположение" :
+$P{locale_code}.equals("kk_KK") ? "Орналасқан жері" :
+$P{locale_code}.equals("ky_KY") ? "Жайгашкан жери" : "Translation Missing"]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement stretchType="RelativeToTallestObject" x="544" y="0" width="80" height="20" uuid="c244524f-6c71-4461-8c87-37214318272e"/>
+				<box>
+					<bottomPen lineWidth="1.25"/>
+				</box>
+				<textElement>
+					<font fontName="DejaVu Sans" isBold="true"/>
+					<paragraph leftIndent="3" rightIndent="3"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{locale_code}.equals("en_US") ? "Date of Birth" :
+$P{locale_code}.equals("ru_RU") ? "Дата рождения" :
+$P{locale_code}.equals("ky_KY") ? "Туулган күнү" : "Translation Missing"]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement stretchType="RelativeToTallestObject" x="290" y="0" width="254" height="20" uuid="d062bc14-e00d-45db-a2de-dc13a2a30100"/>
+				<box>
+					<bottomPen lineWidth="1.25"/>
+				</box>
+				<textElement textAlignment="Right">
+					<font fontName="DejaVu Sans" isBold="true"/>
+					<paragraph leftIndent="3" rightIndent="3"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{locale_code}.equals("en_US") ? "Unique Personal Identification Number" :
+$P{locale_code}.equals("ru_RU") ? "Уникальный главный номер гражданина" :
+$P{locale_code}.equals("ky_KY") ? "Уникалдуу жарандык идентификация номери" : "Translation Missing"]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement stretchType="RelativeToTallestObject" x="1155" y="0" width="95" height="20" uuid="bad6d4d3-b661-4019-bce8-a9d9116d2764"/>
+				<box>
+					<bottomPen lineWidth="1.25"/>
+				</box>
+				<textElement textAlignment="Right">
+					<font fontName="DejaVu Sans" isBold="true"/>
+					<paragraph leftIndent="3" rightIndent="3"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{locale_code}.equals("en_US") ? "Phone" :
+$P{locale_code}.equals("ru_RU") ? "Телефон" :
+$P{locale_code}.equals("ky_KY") ? "Телефон" : "Translation Missing"]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement stretchType="RelativeToTallestObject" x="1250" y="0" width="80" height="20" uuid="c4ebb542-9ca0-4bb9-93b2-b818da4b2fe9"/>
+				<box>
+					<bottomPen lineWidth="1.25"/>
+				</box>
+				<textElement textAlignment="Right">
+					<font fontName="DejaVu Sans" isBold="true"/>
+					<paragraph leftIndent="3" rightIndent="3"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{locale_code}.equals("en_US") ? "Mobile" :
+$P{locale_code}.equals("ru_RU") ? "Мобильный" :
+$P{locale_code}.equals("ky_KY") ? "Мобилдик" : "Translation Missing"]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement stretchType="RelativeToTallestObject" x="200" y="0" width="90" height="20" uuid="8c701c2d-a7c1-4565-bcfe-9b747f86ebc5"/>
+				<box>
+					<bottomPen lineWidth="1.25"/>
+				</box>
+				<textElement>
+					<font fontName="DejaVu Sans" isBold="true"/>
+					<paragraph leftIndent="3" rightIndent="3"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{locale_code}.equals("en_US") ? "Gender" :
+$P{locale_code}.equals("ru_RU") ? "Пол" :
+$P{locale_code}.equals("ky_KY") ? "Жынысы" : "Translation Missing"]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement stretchType="RelativeToTallestObject" x="0" y="0" width="20" height="20" uuid="4dfff06c-62c3-445a-bbda-726a988e88d6"/>
+				<box>
+					<bottomPen lineWidth="1.25"/>
+				</box>
+				<textElement>
+					<font fontName="DejaVu Sans" isBold="true"/>
+					<paragraph leftIndent="3" rightIndent="3"/>
+				</textElement>
+				<textFieldExpression><![CDATA["#"]]></textFieldExpression>
+			</textField>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="20" splitType="Stretch">
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement style="AlternateRow" stretchType="RelativeToTallestObject" mode="Opaque" x="20" y="0" width="90" height="20" uuid="488fed7f-9098-4603-a505-8837b1df2d25"/>
+				<textElement>
+					<font fontName="DejaVu Sans"/>
+					<paragraph leftIndent="3" rightIndent="3"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{entity_name}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement style="AlternateRow" stretchType="RelativeToTallestObject" mode="Opaque" x="749" y="0" width="406" height="20" uuid="7e20e9d2-20ca-40fc-b93c-3225d391788f"/>
+				<textElement>
+					<font fontName="DejaVu Sans"/>
+					<paragraph leftIndent="3" rightIndent="3"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{location}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" pattern="dd-MM-YYYY" isBlankWhenNull="true">
+				<reportElement style="AlternateRow" stretchType="RelativeToTallestObject" mode="Opaque" x="544" y="0" width="80" height="20" uuid="eef298b5-403f-40ec-b9c9-60c12387ad5d"/>
+				<textElement>
+					<font fontName="DejaVu Sans"/>
+					<paragraph leftIndent="3" rightIndent="3"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{birth_date}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement style="AlternateRow" stretchType="RelativeToTallestObject" mode="Opaque" x="110" y="0" width="90" height="20" uuid="d8527e0a-63c1-4262-bb57-ab2ceccfa4b2"/>
+				<textElement>
+					<font fontName="DejaVu Sans"/>
+					<paragraph leftIndent="3" rightIndent="3"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{surname}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement style="AlternateRow" stretchType="RelativeToTallestObject" mode="Opaque" x="1155" y="0" width="95" height="20" uuid="0cb9600b-d91f-4817-90b5-500f1c5ce908"/>
+				<textElement textAlignment="Right">
+					<font fontName="DejaVu Sans"/>
+					<paragraph leftIndent="3" rightIndent="3"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{phone}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement style="AlternateRow" stretchType="RelativeToTallestObject" mode="Opaque" x="624" y="0" width="125" height="20" uuid="669570d1-2d3f-4b97-a835-0d9bcd027d00"/>
+				<textElement>
+					<font fontName="DejaVu Sans"/>
+					<paragraph leftIndent="3" rightIndent="3"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{address}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement style="AlternateRow" stretchType="RelativeToTallestObject" mode="Opaque" x="200" y="0" width="90" height="20" uuid="94c4be6c-e1d6-4e9b-a18a-e2b32cdd4a40"/>
+				<textElement>
+					<font fontName="DejaVu Sans"/>
+					<paragraph leftIndent="3" rightIndent="3"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{gender_label}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement style="AlternateRow" stretchType="RelativeToTallestObject" mode="Opaque" x="1250" y="0" width="80" height="20" uuid="c272592c-8f7f-4a28-8cc2-d303f3de43ba"/>
+				<textElement textAlignment="Right">
+					<font fontName="DejaVu Sans"/>
+					<paragraph leftIndent="3" rightIndent="3"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{mobile}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement style="AlternateRow" stretchType="RelativeToTallestObject" mode="Opaque" x="290" y="0" width="254" height="20" uuid="c15211f3-62d3-4578-9ec5-d6568152a39a"/>
+				<textElement textAlignment="Right">
+					<font fontName="DejaVu Sans"/>
+					<paragraph leftIndent="3" rightIndent="3"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{identity_code}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement style="AlternateRow" stretchType="RelativeToTallestObject" mode="Opaque" x="0" y="0" width="20" height="20" uuid="a5e78149-c492-49eb-8b36-ff4b321a3e7d"/>
+				<textElement>
+					<font fontName="DejaVu Sans" isBold="false"/>
+					<paragraph leftIndent="3" rightIndent="3"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$V{REPORT_COUNT}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+</jasperReport>

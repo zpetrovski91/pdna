@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="entities_subreport" pageWidth="555" pageHeight="572" orientation="Landscape" columnWidth="555" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="323c0833-e0e1-44af-a4f6-55c3f8e36750">
+	<property name="ireport.zoom" value="1.0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<parameter name="path" class="java.lang.String"/>
+	<parameter name="OBJECT_ID" class="java.lang.Long"/>
+	<queryString>
+		<![CDATA[SELECT
+row_number() OVER () rownum,
+vdisaster_claim."disaster_claim_id",
+CONCAT(ventity.name, ' ',ventity.surname) AS full_name,
+ventity."phone",
+ventity."identity_code",
+ventity."bpg"
+FROM ("pdna"."vdisaster_claim" INNER JOIN "pdna"."vsvarog_link"
+	  ON vsvarog_link."link_obj_id_2" = vdisaster_claim."object_id")
+	  INNER JOIN "pdna"."ventity" ON ventity."object_id" = vsvarog_link."link_obj_id_1"
+WHERE vdisaster_claim."dt_delete" >= '9999-12-31'
+	AND vsvarog_link."dt_delete" >= '9999-12-31'
+	AND vdisaster_claim."object_id" = $P{OBJECT_ID}]]>
+	</queryString>
+	<field name="rownum" class="java.lang.Long"/>
+	<field name="disaster_claim_id" class="java.lang.String"/>
+	<field name="full_name" class="java.lang.String"/>
+	<field name="phone" class="java.lang.String"/>
+	<field name="identity_code" class="java.lang.String"/>
+	<field name="bpg" class="java.lang.String"/>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<columnHeader>
+		<band splitType="Stretch"/>
+	</columnHeader>
+	<detail>
+		<band height="15" splitType="Stretch">
+			<textField isBlankWhenNull="true">
+				<reportElement x="50" y="0" width="100" height="13" uuid="ace48e14-82f8-4792-8f79-2457bc0d7fd1"/>
+				<textElement>
+					<font size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{full_name}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="15" y="0" width="43" height="13" uuid="c1c645af-59c4-4758-a9cd-2f582af9b523"/>
+				<textElement>
+					<font size="9"/>
+				</textElement>
+				<text><![CDATA[Name: ]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="155" y="0" width="70" height="13" uuid="7bc25ed5-f909-4113-a51d-2feb629cad61"/>
+				<textElement>
+					<font size="9"/>
+				</textElement>
+				<text><![CDATA[Identity code: ]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="222" y="0" width="87" height="13" uuid="d6a9f4e5-c7a4-4524-ae1c-d7be5d45321f"/>
+				<textElement>
+					<font size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{identity_code}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="301" y="0" width="74" height="14" uuid="2a01094a-a388-4f6b-bf19-60f7734c3bc8"/>
+				<textElement>
+					<font size="9"/>
+				</textElement>
+				<text><![CDATA[Phone number:]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="375" y="0" width="77" height="12" uuid="13cad44d-cba8-4e41-afee-ab26784cf798"/>
+				<textElement>
+					<font size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{phone}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="452" y="0" width="39" height="14" uuid="3b30c05c-1889-4578-8c5c-634386a68818"/>
+				<textElement>
+					<font size="9"/>
+				</textElement>
+				<text><![CDATA[BPG:]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="484" y="0" width="71" height="13" uuid="9b26c680-05ce-445f-8a65-dc283385848b"/>
+				<textElement>
+					<font size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{bpg}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="0" y="0" width="20" height="12" uuid="976e6780-bdac-49ca-ac56-37c969b99b01"/>
+				<textElement>
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{rownum}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+</jasperReport>

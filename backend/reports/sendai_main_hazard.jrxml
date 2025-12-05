@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="sendai_main_hazard" pageWidth="900" pageHeight="900" columnWidth="860" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="b56cc7f3-0a94-4b76-ab50-b1d581b73547">
+	<property name="ireport.zoom" value="1.5"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="34"/>
+	<parameter name="SUBREPORT_DIR" class="java.lang.String" isForPrompting="false">
+		<defaultValueExpression><![CDATA["/home/mihail/Desktop/reports/"]]></defaultValueExpression>
+	</parameter>
+	<parameter name="year" class="java.lang.String"/>
+	<parameter name="path" class="java.lang.String"/>
+	<parameter name="locale_code" class="java.lang.String"/>
+	<parameter name="output_type" class="java.lang.String"/>
+	<parameter name="disaster_obj_id" class="java.lang.Long"/>
+	<queryString language="SQL">
+		<![CDATA[select]]>
+	</queryString>
+	<title>
+		<band height="88" splitType="Stretch">
+			<textField>
+				<reportElement x="0" y="0" width="860" height="59" uuid="3c27f4c2-1ae0-450d-87cb-a4d211206ab6"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="DejaVu Sans" size="24"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{locale_code}.equals("en_US") ? "SENDAI HAZARD" : $P{locale_code}.equals("ky_KY") ? "Коркунучтар боюнча" : "Коркунучтар боюнча"]]></textFieldExpression>
+			</textField>
+		</band>
+	</title>
+	<pageHeader>
+		<band height="34">
+			<textField>
+				<reportElement x="0" y="19" width="100" height="15" uuid="d7bcb2dc-3b77-4d45-a6e3-06287c3c47fb"/>
+				<textElement>
+					<font fontName="DejaVu Sans"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Year : " + $P{year}]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageHeader>
+	<detail>
+		<band height="39" splitType="Stretch">
+			<subreport>
+				<reportElement stretchType="RelativeToTallestObject" x="0" y="0" width="200" height="30" uuid="fa3f4257-a768-4229-b3d7-53884876585b"/>
+				<subreportParameter name="locale_code">
+					<subreportParameterExpression><![CDATA[$P{locale_code}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="path">
+					<subreportParameterExpression><![CDATA[$P{path}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="year">
+					<subreportParameterExpression><![CDATA[$P{year}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="output_type">
+					<subreportParameterExpression><![CDATA[$P{output_type}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="disaster_obj_id">
+					<subreportParameterExpression><![CDATA[$P{disaster_obj_id}]]></subreportParameterExpression>
+				</subreportParameter>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression><![CDATA[$P{path} + "sendai_main_hazard_aquaculture.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+		<band height="49">
+			<subreport>
+				<reportElement stretchType="RelativeToTallestObject" x="0" y="0" width="200" height="39" uuid="4122d6a4-417a-4bc8-afb7-1c87aa73accf"/>
+				<subreportParameter name="locale_code">
+					<subreportParameterExpression><![CDATA[$P{locale_code}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="path">
+					<subreportParameterExpression><![CDATA[$P{path}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="year">
+					<subreportParameterExpression><![CDATA[$P{year}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="output_type">
+					<subreportParameterExpression><![CDATA[$P{output_type}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="disaster_obj_id">
+					<subreportParameterExpression><![CDATA[$P{disaster_obj_id}]]></subreportParameterExpression>
+				</subreportParameter>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression><![CDATA[$P{path} + "sendai_main_hazard_crops.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+		<band height="44">
+			<subreport>
+				<reportElement stretchType="RelativeToTallestObject" x="0" y="0" width="200" height="38" uuid="9ce4023d-aef8-4bad-8889-adf7f0bc00b5"/>
+				<subreportParameter name="locale_code">
+					<subreportParameterExpression><![CDATA[$P{locale_code}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="path">
+					<subreportParameterExpression><![CDATA[$P{path}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="year">
+					<subreportParameterExpression><![CDATA[$P{year}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="output_type">
+					<subreportParameterExpression><![CDATA[$P{output_type}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="disaster_obj_id">
+					<subreportParameterExpression><![CDATA[$P{disaster_obj_id}]]></subreportParameterExpression>
+				</subreportParameter>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression><![CDATA[$P{path}+ "sendai_main_hazard_forestry.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+		<band height="50">
+			<subreport>
+				<reportElement stretchType="RelativeToTallestObject" x="0" y="0" width="200" height="38" uuid="9cfcae5b-b68a-4c68-b297-bfbd4fd5e3d5"/>
+				<subreportParameter name="locale_code">
+					<subreportParameterExpression><![CDATA[$P{locale_code}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="path">
+					<subreportParameterExpression><![CDATA[$P{path}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="year">
+					<subreportParameterExpression><![CDATA[$P{year}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="output_type">
+					<subreportParameterExpression><![CDATA[$P{output_type}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="disaster_obj_id">
+					<subreportParameterExpression><![CDATA[$P{disaster_obj_id}]]></subreportParameterExpression>
+				</subreportParameter>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression><![CDATA[$P{path} + "sendai_main_hazard_livestock.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+		<band height="50">
+			<subreport>
+				<reportElement stretchType="RelativeToTallestObject" x="0" y="0" width="200" height="50" uuid="93768167-f72e-4eaa-875f-dc098dce189b"/>
+				<subreportParameter name="locale_code">
+					<subreportParameterExpression><![CDATA[$P{locale_code}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="path">
+					<subreportParameterExpression><![CDATA[$P{path}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="year">
+					<subreportParameterExpression><![CDATA[$P{year}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="output_type">
+					<subreportParameterExpression><![CDATA[$P{output_type}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="disaster_obj_id">
+					<subreportParameterExpression><![CDATA[$P{disaster_obj_id}]]></subreportParameterExpression>
+				</subreportParameter>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression><![CDATA[$P{path} + "sendai_main_hazard_items.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+	</detail>
+	<pageFooter>
+		<band height="54" splitType="Stretch"/>
+	</pageFooter>
+</jasperReport>
